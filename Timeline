@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROPERTY INVESTIGATION TIMELINE — Black Mountain / Ridgecrest NC</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #0d0f14;
+  --bg2:        #141720;
+  --bg3:        #1c2030;
+  --border:     #2a2f42;
+  --border2:    #3a4060;
+  --text:       #c8cfe0;
+  --text-dim:   #6b7494;
+  --text-bright:#eef1ff;
+
+  --new-day:    #3b8beb;
+  --new-day-bg: #0c1f38;
+  --fire:       #e05c3a;
+  --fire-bg:    #2a100a;
+  --mgmt:       #9b6de0;
+  --mgmt-bg:    #1a1030;
+  --warden:     #e0a83a;
+  --warden-bg:  #2a1f08;
+  --dunsmore:   #3ac8a0;
+  --dunsmore-bg:#082820;
+  --chambers:   #5aad6e;
+  --chambers-bg:#0a1e10;
+  --other:      #8090b0;
+  --other-bg:   #161c28;
+  --clean:      #485a38;
+  --clean-bg:   #111808;
+
+  --flag-red:   #ff4757;
+  --flag-bg:    #2a0a10;
+  --missing:    #ff6b35;
+  --history:    #7a8299;
+  --assessment: #4a7aaa;
+  --permit:     #6aaa4a;
+
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border2);
+  padding: 28px 32px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.header-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--flag-red);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.header-main {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.header-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+}
+.stats-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.stat {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.stat strong {
+  color: var(--text-bright);
+  font-weight: 600;
+}
+
+/* ── FILTERS ── */
+.filter-bar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  margin-right: 4px;
+}
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--text-dim); color: var(--text); }
+.filter-btn.active { background: var(--border2); color: var(--text-bright); border-color: #5a6480; }
+.filter-btn.flag-active { background: var(--flag-bg); color: var(--flag-red); border-color: var(--flag-red); }
+.filter-sep { width: 1px; height: 20px; background: var(--border); }
+
+/* ── TIMELINE ── */
+.timeline-wrap {
+  padding: 32px 32px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.year-group { margin-bottom: 8px; }
+.year-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding-top: 24px;
+}
+.year-label {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--border2);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  min-width: 72px;
+}
+.year-line { flex: 1; height: 1px; background: var(--border); }
+.year-count {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+/* ── EVENT CARD ── */
+.event {
+  display: grid;
+  grid-template-columns: 120px 28px 1fr;
+  gap: 0 12px;
+  margin-bottom: 6px;
+  align-items: start;
+}
+.event.hidden { display: none; }
+
+.event-date {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  padding-top: 12px;
+  text-align: right;
+  line-height: 1.4;
+}
+.event-date .rec { font-size: 9px; color: #4a5470; margin-top: 2px; }
+
+.event-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+}
+.event-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border2);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.event-line {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+  min-height: 6px;
+  margin-top: 3px;
+}
+
+.event-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  margin-bottom: 6px;
+}
+.event-card:hover { border-color: var(--border2); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-prop {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.card-type {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 2px 0;
+}
+.flag-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--flag-red);
+  background: var(--flag-bg);
+  border: 1px solid var(--flag-red);
+  padding: 1px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.missing-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--missing);
+  background: rgba(255,107,53,0.1);
+  border: 1px solid var(--missing);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.history-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--history);
+  border: 1px solid #3a4055;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.assessment-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--assessment);
+  border: 1px solid #2a4060;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.permit-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--permit);
+  border: 1px solid #2a5020;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.card-headline {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-bright);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.card-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-family: var(--mono);
+}
+.card-price {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+.card-price.zero { color: var(--flag-red); }
+.card-price.low { color: var(--missing); }
+.card-price.high { color: var(--chambers); }
+
+/* Details accordion */
+.card-details {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.card-details.open { display: block; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 20px; }
+.detail-grid.single-col { grid-template-columns: 1fr; }
+.detail-rule { border-top: 1px solid var(--border); margin: 4px 0; grid-column: 1 / -1; }
+.detail-full { grid-column: 1 / -1; }
+.detail-row {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  align-items: baseline;
+}
+.detail-key {
+  font-family: var(--mono);
+  color: var(--text-dim);
+  min-width: 110px;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+.detail-val {
+  color: var(--text);
+}
+.detail-val.warn { color: var(--missing); }
+.detail-val.alert { color: var(--flag-red); }
+.detail-val.good { color: var(--chambers); }
+
+.flag-note {
+  margin-top: 10px;
+  background: var(--flag-bg);
+  border-left: 3px solid var(--flag-red);
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #d0808a;
+  border-radius: 0 2px 2px 0;
+}
+.fn-structured { padding: 0; }
+.fn-row { display: flex; gap: 10px; padding: 6px 12px; border-bottom: 1px solid rgba(255,71,87,0.12); }
+.fn-row:last-child { border-bottom: none; }
+.fn-lbl { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--flag-red); text-transform: uppercase; letter-spacing: 0.1em; min-width: 130px; flex-shrink: 0; padding-top: 1px; }
+.fn-body { color: #c89090; font-size: 11px; line-height: 1.5; }
+.fn-plain { color: #d0808a; font-size: 11px; }
+.missing-note {
+  margin-top: 10px;
+  background: rgba(255,107,53,0.08);
+  border-left: 3px solid var(--missing);
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #c87050;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Entity color coding */
+.ent-newday   { background: var(--new-day-bg);  color: var(--new-day);  border-color: var(--new-day); }
+.ent-fire     { background: var(--fire-bg);     color: var(--fire);     border-color: var(--fire); }
+.ent-mgmt     { background: var(--mgmt-bg);     color: var(--mgmt);     border-color: var(--mgmt); }
+.ent-warden   { background: var(--warden-bg);   color: var(--warden);   border-color: var(--warden); }
+.ent-dunsmore { background: var(--dunsmore-bg); color: var(--dunsmore); border-color: var(--dunsmore); }
+.ent-chambers { background: var(--chambers-bg); color: var(--chambers); border-color: var(--chambers); }
+.ent-other    { background: var(--other-bg);    color: var(--other);    border-color: var(--other); }
+.ent-clean    { background: var(--clean-bg);    color: var(--clean);    border-color: var(--clean); }
+
+.dot-newday   { background: var(--new-day); }
+.dot-fire     { background: var(--fire); }
+.dot-mgmt     { background: var(--mgmt); }
+.dot-warden   { background: var(--warden); }
+.dot-dunsmore { background: var(--dunsmore); }
+.dot-chambers { background: var(--chambers); }
+.dot-other    { background: var(--other); }
+.dot-clean    { background: var(--clean); }
+.dot-flag     { background: var(--flag-red); box-shadow: 0 0 6px var(--flag-red); }
+.dot-missing  { background: var(--missing); }
+.dot-assess   { background: var(--assessment); }
+.dot-permit   { background: var(--permit); }
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Scroll to top */
+.back-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 2px;
+  z-index: 200;
+  transition: all 0.15s;
+}
+.back-top:hover { color: var(--text-bright); border-color: var(--text-dim); }
+
+/* Flagged highlight */
+.event-card.flagged {
+  border-color: rgba(255,71,87,0.4);
+  background: linear-gradient(to right, rgba(42,10,16,0.4), var(--bg2));
+}
+.event-card.flagged:hover { border-color: rgba(255,71,87,0.7); }
+
+/* Missing deed */
+.event-card.missing-deed {
+  border-color: rgba(255,107,53,0.4);
+  background: linear-gradient(to right, rgba(42,20,8,0.5), var(--bg2));
+  border-style: dashed;
+}
+
+/* Assessment card */
+.event-card.assess-card {
+  border-color: rgba(74,122,170,0.3);
+  background: linear-gradient(to right, rgba(12,28,48,0.5), var(--bg2));
+}
+
+/* Permit card */
+.event-card.permit-card {
+  border-color: rgba(106,170,74,0.3);
+  background: linear-gradient(to right, rgba(12,30,8,0.5), var(--bg2));
+}
+
+.card-known-as {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #7a9a6a;
+  background: rgba(90,160,80,0.08);
+  border: 1px solid rgba(90,160,80,0.25);
+  border-radius: 2px;
+  padding: 2px 8px;
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-known-as .ka-label {
+  color: #4a7a3a;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 9px;
+}
+.card-known-as.ka-dimitris {
+  color: #c8906a;
+  background: rgba(200,130,80,0.1);
+  border-color: rgba(200,130,80,0.35);
+}
+.card-known-as.ka-dimitris .ka-label { color: #a06040; }
+
+.count-badge {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="header-top">
+    <div>
+      <div class="header-title">INVESTIGATIVE TIMELINE</div>
+      <div class="header-main">FLORIDA AVE / DIXON DR / KITAZUMA RD / E COLLEGE ST</div>
+      <div class="header-sub">BLACK MOUNTAIN &amp; RIDGECREST · BUNCOMBE COUNTY, NC · 19 PROPERTIES TRACKED · COMPILED 05/18/2026</div>
+      <div class="header-sub" style="margin-top:6px; font-size:0.78em; font-style:italic; color:#fc8181;">This document is a raw investigative workbench compiled from public records. Flag notes contain a mix of documented findings, open investigative questions, and analytical observations that have not been independently verified. It is not a finalized evidentiary record and should not be represented as such.</div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat">Properties: <strong>20</strong></div>
+    <div class="stat">Portfolio Value: <strong>~$12,417,800</strong></div>
+    <div class="stat">Total Events: <strong id="total-count">—</strong></div>
+    <div class="stat">Flagged Events: <strong id="flag-count" style="color:var(--flag-red)">—</strong></div>
+    <div class="stat">Missing Deeds: <strong id="missing-count" style="color:var(--missing)">—</strong></div>
+    <div class="stat">Date Range: <strong>1997 – 2026</strong></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">ENTITY:</span>
+  <button class="filter-btn active" data-filter="entity" data-val="all">All</button>
+  <button class="filter-btn" data-filter="entity" data-val="newday" style="color:var(--new-day)">New Day Holdings</button>
+  <button class="filter-btn" data-filter="entity" data-val="fire" style="color:var(--fire)">Fire Holdings</button>
+  <button class="filter-btn" data-filter="entity" data-val="mgmt" style="color:var(--mgmt)">Management Group</button>
+  <button class="filter-btn" data-filter="entity" data-val="warden" style="color:var(--warden)">Warden</button>
+  <button class="filter-btn" data-filter="entity" data-val="dunsmore" style="color:var(--dunsmore)">Dunsmore LLC</button>
+  <button class="filter-btn" data-filter="entity" data-val="chambers" style="color:var(--chambers)">Chambers</button>
+  <button class="filter-btn" data-filter="entity" data-val="other">Other / Clean</button>
+  <div class="filter-sep"></div>
+  <span class="filter-label">TYPE:</span>
+  <button class="filter-btn active" data-filter="type" data-val="all">All</button>
+  <button class="filter-btn" data-filter="type" data-val="deed">Deeds</button>
+  <button class="filter-btn" data-filter="type" data-val="assess">Assessments</button>
+  <button class="filter-btn" data-filter="type" data-val="permit">Permits</button>
+  <div class="filter-sep"></div>
+  <span class="filter-label">PROPERTY:</span>
+  <select id="prop-filter" style="font-family:var(--mono);font-size:10px;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border2);border-radius:2px;padding:4px 8px;cursor:pointer;outline:none;">
+    <option value="all">All Properties</option>
+    <option value="PROP-001">PROP-001 · 11 Florida Ave</option>
+    <option value="PROP-002">PROP-002 · 13 Florida Ave</option>
+    <option value="PROP-003">PROP-003 · 21 Florida Ave</option>
+    <option value="PROP-004">PROP-004 · 3 Dixon Dr</option>
+    <option value="PROP-005">PROP-005 · 15 Florida Ave</option>
+    <option value="PROP-006">PROP-006 · 18 Dixon Dr</option>
+    <option value="PROP-007">PROP-007 · 19 Florida Ave</option>
+    <option value="PROP-008">PROP-008 · 20 Florida Ave</option>
+    <option value="PROP-009">PROP-009 · 22 Kitazuma Rd</option>
+    <option value="PROP-010">PROP-010 · 23 Florida Ave</option>
+    <option value="PROP-011">PROP-011 · 25 Dunsmore Ave</option>
+    <option value="PROP-012">PROP-012 · 27 Kitazuma Rd</option>
+    <option value="PROP-013">PROP-013 · 28 Kitazuma Rd</option>
+    <option value="PROP-014">PROP-014 · 30 Kitazuma Rd</option>
+    <optgroup label="── E. College St. ──────────────">
+    <option value="COLLEGE">E. College St — All Lots (Full Chain)</option>
+    <option value="PROP-015">PROP-015 · 105 E. College St — Main Building</option>
+    <option value="PROP-015L1">PROP-015L1 · E. College St — Lot 1</option>
+    <option value="PROP-016">PROP-016 · Lot 2 — 10 Cottage View Dr</option>
+    <option value="PROP-017">PROP-017 · Lot 3 — 99999 E College St</option>
+    <option value="PROP-018">PROP-018 · Lot 4 — 101 E College St</option>
+    </optgroup>
+    <option value="PROP-019">PROP-019 · 35 Florida Ave</option>
+    <option value="PROP-020">PROP-020 · 12 Florida Ave (The Center)</option>
+    <option value="MULTI">Multi-Property Events</option>
+  </select>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" id="flag-toggle" data-filter="flag" data-val="off">🚩 Flagged Only</button>
+</div>
+
+<div class="timeline-wrap">
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--new-day)"></div>New Day Holdings LLC</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--fire)"></div>Fire Holdings LLC</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--mgmt)"></div>The Management Group LLC</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--warden)"></div>Amanda Warden</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--dunsmore)"></div>Dunsmore LLC (DE)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--chambers)"></div>Chambers / Clean Sale</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--other)"></div>Other Parties</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--flag-red);box-shadow:0 0 4px var(--flag-red)"></div>⚠ Flagged</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--missing)"></div>Missing / Unconfirmed</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--assessment)"></div>Assessment</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--permit)"></div>Permit / CO</div>
+</div>
+
+<div id="timeline"></div>
+</div>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ TOP</button>
+
+<script>
+// Reported institutional use — source: internal property labeling (Excel Properties folder)
+// Informally identified; not verified in deed records. Presented for context only.
+const PROP_NAMES = {
+  'PROP-001': 'Miracle House — Community Housing',
+  'PROP-002': 'Community / Faculty Housing',
+  'PROP-003': 'White House — Women\'s Dorm',
+  'PROP-004': 'Freedom House — Men\'s Dorm',
+  'PROP-005': 'Chamber\'s Old House & Guest House',
+  'PROP-006': 'Dixon — Men\'s Dorm',
+  'PROP-007': 'Schmidt House — Faculty Housing',
+  'PROP-008': 'Blue House — Men\'s Dorm',
+  'PROP-009': 'The Cabin — Men\'s Dorm',
+  'PROP-010': 'White House Garage — Faculty Housing',
+  'PROP-011': 'Coalition Basecamp',
+  'PROP-012': 'Creekside — Women\'s Dorm',
+  'PROP-013': 'Faculty / Community Duplex',
+  'PROP-014': 'The Norment\'s',
+  'PROP-015': 'Dimitris Residence · Leadership Training · Speaker Housing · Lee Byberg',
+  'PROP-015L1': 'E. College St — Carved Lot (Lot 1)',
+  'PROP-016': 'E. College St — Carved Lot (Lot 2 / 10 Cottage View)',
+  'PROP-017': 'E. College St — Carved Lot (Lot 3 / 99999)',
+  'PROP-018': 'E. College St — Carved Lot (Lot 4 / 101)',
+  'PROP-019': 'Gray House — Women\'s Dorm',
+  'PROP-020': 'The Center — Religious Camp / Assembly Facility',
+};
+
+const EVENTS = [
+
+/* ══════════════════════════════════════════
+   1997
+══════════════════════════════════════════ */
+{
+  year: 1997, date: '07/30/1997',
+  prop: 'PROP-004', addr: '3 Dixon Dr',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Gene S. &amp; Barbara S. Carnell',
+  sub: 'BK 1977 PG 18 · WDM · Not Yet Pulled',
+  price: '$63,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 1977 PG 18', 'Instrument': 'WDM', 'Price': '$63,000',
+    'Valid Sale': 'Yes — Qualified', 'Source': 'Assessment transfer history only',
+    'Status': 'Not yet pulled'
+  }
+},
+{
+  year: 1997, date: '12/02/1997',
+  prop: 'PROP-009', addr: '22 Kitazuma Rd',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 1997 PG 90 · WDT · Not Yet Pulled',
+  price: '$89,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 1997 PG 90', 'Instrument': 'WDT', 'Price': '$89,000',
+    'Valid Sale': 'Yes — Qualified', 'Source': 'Assessment transfer history only',
+    'Status': 'Not yet pulled'
+  }
+},
+{
+  year: 1997, date: '12/16/1997',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 1999 PG 301 · WDT · Not Yet Pulled',
+  price: '$70,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 1999 PG 301', 'Instrument': 'WDT', 'Price': '$70,000',
+    'Valid Sale': 'Yes — Qualified', 'Source': 'Assessment transfer history only',
+    'Status': 'Not yet pulled'
+  }
+},
+
+/* ══════════════════════════════════════════
+   1998
+══════════════════════════════════════════ */
+{
+  year: 1998, date: '09/30/1998',
+  prop: 'PROP-005', addr: '15 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 2051 PG 119 · WDT · Not Yet Pulled',
+  price: '$108,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 2051 PG 119', 'Instrument': 'WDT', 'Price': '$108,000',
+    'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only',
+    'Status': 'Not yet pulled'
+  }
+},
+
+/* ══════════════════════════════════════════
+   1999
+══════════════════════════════════════════ */
+{
+  year: 1999, date: '10/25/1999',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 2185 PG 123 · CMD · Not Yet Pulled',
+  price: '$60,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 2185 PG 123', 'Instrument': 'CMD', 'Price': '$60,000',
+    'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only',
+    'Note': 'Appears twice in transfer history (appears as both qualified and not qualified)'
+  }
+},
+
+/* ══════════════════════════════════════════
+   2000
+══════════════════════════════════════════ */
+{
+  year: 2000, date: '10/30/2000',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 2362 PG 800 · WDT · Not Yet Pulled',
+  price: '$179,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 2362 PG 800', 'Instrument': 'WDT — General Warranty', 'Price': '$179,000', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only', 'Status': 'Not yet pulled' }
+},
+{
+  year: 2000, date: '02/22/2000',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 2237 PG 612 · WDT · Not Yet Pulled',
+  price: '$30,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 2237 PG 612', 'Instrument': 'WDT', 'Price': '$30,000', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+{
+  year: 2000, date: '11/02/2000',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown (1 of 2)',
+  sub: 'BK 2365 PG 523 · WDT · Not Yet Pulled',
+  price: '$40,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 2365 PG 523', 'Instrument': 'WDT', 'Price': '$40,000', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+{
+  year: 2000, date: '11/02/2000',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown (2 of 2)',
+  sub: 'BK 2365 PG 529 · WDT · Not Yet Pulled',
+  price: '$80,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 2365 PG 529', 'Instrument': 'WDT', 'Price': '$80,000', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+
+/* ══════════════════════════════════════════
+   2002
+══════════════════════════════════════════ */
+{
+  year: 2002, date: '03/06/2002',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 2735 PG 676 · WDT · Not Yet Pulled',
+  price: '$179,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 2735 PG 676', 'Instrument': 'WDT — General Warranty', 'Price': '$179,000', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only', 'Status': 'Not yet pulled' }
+},
+{
+  year: 2002, date: '10/18/2002',
+  prop: 'PROP-006', addr: '18 Dixon Dr',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 2957 PG 222 · WDT · Not Yet Pulled',
+  price: '$0', priceClass: '',
+  details: { 'Deed Ref': 'BK 2957 PG 222', 'Instrument': 'WDT', 'Price': '$0', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+
+/* ══════════════════════════════════════════
+   2003
+══════════════════════════════════════════ */
+{
+  year: 2003, date: '03/11/2003',
+  prop: 'PROP-009', addr: '22 Kitazuma Rd',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 3125 PG 270 · WDT · Not Yet Pulled',
+  price: '$0', priceClass: '',
+  details: { 'Deed Ref': 'BK 3125 PG 270', 'Instrument': 'WDT', 'Price': '$0', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+{
+  year: 2003, date: '06/20/2003',
+  prop: 'PROP-006', addr: '18 Dixon Dr',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 3261 PG 211 · WDT · Not Yet Pulled',
+  price: '$0', priceClass: '',
+  details: { 'Deed Ref': 'BK 3261 PG 211', 'Instrument': 'WDT', 'Price': '$0', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+
+/* ══════════════════════════════════════════
+   2004
+══════════════════════════════════════════ */
+{
+  year: 2004, date: '03/01/2004',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 3563 PG 805 · WDT · Not Yet Pulled',
+  price: '$67,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 3563 PG 805', 'Instrument': 'WDT', 'Price': '$67,000', 'Valid Sale': 'Yes — Qualified', 'Source': 'Assessment transfer history only' }
+},
+
+/* ══════════════════════════════════════════
+   2005
+══════════════════════════════════════════ */
+{
+  year: 2005, date: '02/08/2005',
+  prop: 'PROP-005', addr: '15 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 3918 PG 499 · WDT · Not Yet Pulled',
+  price: '$0', priceClass: '',
+  details: { 'Deed Ref': 'BK 3918 PG 499', 'Instrument': 'WDT', 'Price': '$0', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+
+/* ══════════════════════════════════════════
+   2006
+══════════════════════════════════════════ */
+{
+  year: 2006, date: '03/28/2006',
+  prop: 'PROP-009', addr: '22 Kitazuma Rd',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown — Quit Claim',
+  sub: 'BK 4198 PG 1379 · QCD · Not Yet Pulled',
+  price: '$0', priceClass: '',
+  details: { 'Deed Ref': 'BK 4198 PG 1379', 'Instrument': 'QCD — Quit Claim Deed', 'Price': '$0', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only' }
+},
+
+/* ══════════════════════════════════════════
+   2007
+══════════════════════════════════════════ */
+{
+  year: 2007, date: '04/18/2007',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 4390 PG 1921 · WDT · Not Yet Pulled',
+  price: '$75,000', priceClass: '',
+  details: { 'Deed Ref': 'BK 4390 PG 1921', 'Instrument': 'WDT', 'Price': '$75,000', 'Valid Sale': 'Yes — Qualified', 'Source': 'Assessment transfer history only', 'Note': 'Referenced as prior deed in BK 5769 PG 208 (Jeffrey A. Wallace deed)' }
+},
+
+/* ══════════════════════════════════════════
+   2012
+══════════════════════════════════════════ */
+{
+  year: 2010, date: '06/23/2010',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Unknown',
+  sub: 'BK 4794 PG 10 · WDT · Not Yet Pulled · $1,000,000',
+  price: '$1,000,000', priceClass: 'high',
+  details: { 'Deed Ref': 'BK 4794 PG 10', 'Instrument': 'WDT — General Warranty', 'Price': '$1,000,000', 'Valid Sale': 'No — Not Qualified', 'Source': 'Assessment transfer history only', 'Note': 'Significant price relative to current $914,100 assessment — not qualified, may be institutional or non-arm\'s-length', 'Status': 'Not yet pulled' }
+},
+{
+  year: 2014, date: '07/30/2014',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other', flagged: true,
+  headline: 'Unknown → First Citizens Bank &amp; Trust Company — Trustee\'s Deed (Foreclosure)',
+  sub: 'BK 5229 PG 1419 · TRD · Not Yet Pulled · $326,500 — Foreclosure Instrument',
+  price: '$326,500', priceClass: 'low',
+  details: {
+    'Deed Ref': 'BK 5229 PG 1419', 'Instrument': 'TRD — Trustee\'s Deed (NC foreclosure instrument)',
+    'Price': '$326,500', 'Valid Sale': 'No — Not Qualified',
+    'Grantee': 'First Citizens Bank and Trust Company (confirmed as prior owner via BK 5504 PG 1813)',
+    'Source': 'Assessment transfer history + confirmed as prior deed in BK 5504 PG 1813',
+    'Note': 'TRD = Trustee\'s Deed. Standard NC foreclosure deed — First Citizens Bank acquired via foreclosure. NDH subsequently purchased from bank as REO/bank-owned property.',
+    'Status': 'Not yet pulled'
+  },
+  flagNote: 'FLAG: Bank-owned foreclosure property subsequently acquired by New Day Holdings LLC |||SOURCE: Assessment transfer history BK 5229 PG 1419; confirmed in BK 5504 PG 1813 |||OBSERVED: Assessment records and the prior deed reference in BK 5504 PG 1813 indicate First Citizens Bank acquired 12 Florida Ave via a Trustee\'s Deed (foreclosure) in July 2014 for $326,500. New Day Holdings LLC purchased the bank-owned property in December 2016 for $220,000 — below the bank\'s acquisition price. |||WHY FLAGGED: Distressed or bank-owned properties acquired below market value by the same network warrant review of the pricing rationale and any relationship between the buyer and the selling institution. |||QUESTIONS THAT ARISE: Who were the prior owners before the foreclosure? What was the nature of the 2010 $1,000,000 transaction? Was the $220,000 sale price the result of an arm\'s-length bank disposal process?'
+},
+{
+  year: 2012, date: '05/04/2012',
+  prop: 'PROP-009', addr: '22 Kitazuma Rd',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Richard H. Smith &amp; Stephen DuBay',
+  sub: 'BK 4979 PG 1160 · WDT · Not Yet Pulled',
+  price: '$120,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 4979 PG 1160', 'Instrument': 'WDT', 'Price': '$120,000',
+    'Valid Sale': 'Yes — Qualified',
+    'Grantee': 'Richard H. Smith &amp; Stephen DuBay (per BK 6391 prior deed ref.)',
+    'Source': 'Assessment transfer history — referenced as prior deed in 2024 confirmed deed',
+    'Status': 'Not yet pulled'
+  }
+},
+
+/* ══════════════════════════════════════════
+   2016
+══════════════════════════════════════════ */
+{
+  year: 2016, date: '12/21/2016', recorded: 'rec. 12/22/2016 3:50 PM',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'First Citizens Bank &amp; Trust Company → New Day Holdings LLC — Bank REO Acquisition',
+  sub: 'BK 5504 PG 1813 · SWD (Special Warranty) · $220,000 · David R. Payne atty · Recorded 3 mins before 20 FL Ave · Plat fields blank · Prior deed Madison County',
+  price: '$220,000', priceClass: 'low',
+  details: {
+    'Deed Ref': 'BK 5504 PG 1813 (Pages 1813-1815)', 'Instrument': 'SWD — Special Warranty Deed (not general warranty)',
+    'Transfer Date': '12/21/2016', 'Recorded': '12/22/2016 3:50:53 PM',
+    'Price': '$220,000 — Not Qualified', 'Excise Tax': '$440.00', 'Revenue Tax': '$440.00', 'Fee': '$466.00',
+    'Grantor': 'First Citizens Bank and Trust Company (NC Corporation) — Matthew J. Clawson, VP and Asst. Secretary',
+    'Grantor Address': '4300 Six Forks Road FCC 52, Raleigh NC 27609',
+    'Grantee': 'New Day Holdings, LLC — a North Carolina Limited Liability Company',
+    'Grantee Address': '2B Huntsman Place, Asheville NC 28803 (pre-PO Box 9568 address)',
+    'Attorney': 'David R. Payne, a licensed NC attorney — David R. Payne PA, Box 33',
+    'Notary': 'Kristie L. Parcell — Wake County NC, commission exp. 10/28/2019 (valid)',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Wake (Raleigh — signed at bank)',
+    'Parcel ID': '0629-86-0726 (= 062986072600000)',
+    'Prior Deed': 'BK 5229 PG 1419 — Madison County Registry (TRD — foreclosure)',
+    'Lot': 'Lot 421, Ridgecrest / Plat Book 32 Pg 48 and Book 154 Pg 50',
+    'Plat Fields': 'BLANK on deed — "A map showing the above described property is recorded in Plat Book ___ page ___" ⚠',
+    'Land Use Code': 'REL.CAMP/RESORT/ASMB — Religious Camp / Resort / Assembly',
+    'Building': '5,935 sq ft · COM CLASS D · Year Built 1959 · 1-story',
+    'Same Day As': 'BK 5504 PG 1819 (20 FL Ave, Murray Hill Baptist Church → NDH, $40,000) — same attorney, recorded 3 minutes later ⚠',
+    'Prior Madison County Chain': 'Both 12 FL Ave and 20 FL Ave reference prior deeds in Madison County — unusual for Ridgecrest/Black Mountain properties',
+    'Title Exam': 'Not indicated',
+    'Current Value': '$914,100 (assessed 05/18/2026) — NDH paid $220,000'
+  },
+  flagNote: 'FLAG: Acquisition of bank-foreclosed religious assembly facility — same day as second NDH acquisition, same attorney, both with Madison County prior deed history |||SOURCE: Buncombe County deed record BK 5504 PG 1813, rec. 12/22/2016 3:50:53 PM; assessment record parcel 062986072600000 |||OBSERVED: Deed records show 12 Florida Ave (Lot 421 Ridgecrest, 5,935 sq ft religious assembly building, Land Use Code REL.CAMP/RESORT/ASMB) transferred from First Citizens Bank and Trust Company to New Day Holdings LLC for stated consideration of $220,000 on 12/21/2016. The bank acquired this property via a Trustee\'s Deed (foreclosure) in 2014 (BK 5229 PG 1419). The instrument is a Special Warranty Deed — the grantor warrants title only against defects arising during their own ownership period. Plat reference fields on the deed are blank. Recorded 3 minutes before BK 5504 PG 1819 (20 Florida Ave from Murray Hill Baptist Church, $40,000), using the same attorney (David R. Payne). Both deeds reference prior deed history in Madison County. Internal Excel property records identify this building as "The Center." Current assessed value: $914,100. |||WHY FLAGGED: New Day Holdings LLC acquired two properties simultaneously on the same day using the same attorney — one from a Florida religious organization ($40,000) and one from a major bank post-foreclosure ($220,000). Both reference Madison County prior deed chains. The Special Warranty rather than General Warranty instrument limits title protection. The Land Use Code (REL.CAMP/RESORT/ASMB) on a property held by a private LLC, now identified as an institutional assembly facility, warrants review of whether the use is consistent with private ownership and applicable tax treatment. The $220,000 acquisition price for a property now assessed at $914,100 warrants review of how the value was established. |||QUESTIONS THAT ARISE: Was the $220,000 purchase price the result of an arm\'s-length bank disposal process? What was the relationship, if any, between New Day Holdings LLC and First Citizens Bank? Why does this property carry a religious camp/resort/assembly land use designation under private LLC ownership? Is the property exempt from or subject to property taxes as currently operated? What is the significance of both this property and 20 Florida Ave sharing Madison County prior deed chains?'
+},
+{
+  year: 2016, date: '12/21/2016', recorded: 'rec. 12/22/2016 3:51 PM',
+  prop: 'PROP-008', addr: '20 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'Murray Hill Baptist Church (Jacksonville FL) → New Day Holdings LLC',
+  sub: 'BK 5504 PG 1819 · WDT (General Warranty) · Attorney: David R. Payne',
+  price: '$40,000', priceClass: 'low',
+  details: {
+    'Deed Ref': 'BK 5504 PG 1819', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '12/21/2016', 'Recorded': '12/22/2016 3:51 PM',
+    'Price': '$40,000 (No — Not Qualified)', 'Excise Tax': '$80.00', 'Fee': '$106.00',
+    'Grantor': 'Murray Hill Baptist Church (FL) — Vernon Williford, Juema Cowan, Anne Miller (Trustees)',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': '2B Huntsman Place, Asheville NC 28803',
+    'Attorney': 'David R. Payne, licensed NC attorney / David R. Payne PA, Box 33',
+    'Notary': 'Barbara M. Attaway — Duval County FL (Florida notary)',
+    'Commission Exp': '11/28/2018 (Valid)',
+    'Atty = Notary': 'NO',
+    'Prior Deed': 'BK 1118 PG 598 (Madison County NC ROD)',
+    'Lots': 'Lot 424, Ridgecrest (fmrly Bluemont), less &amp; except BK 766 PG 613',
+    'Plat': 'Plat Bk 154 Pg 50',
+    'Primary Res': 'Not included',
+    'Current Value': '$742,800 (as of 05/18/2026)'
+  },
+  flagNote: 'FLAG: Possible below-market transfer from religious organization to private LLC |||SOURCE: Buncombe County deed record BK 5504 PG 1819, rec. 12/22/2016 |||OBSERVED: Deed records show 20 Florida Ave transferred from Murray Hill Baptist Church (Jacksonville, FL) to New Day Holdings LLC for stated consideration of $40,000 on 12/21/2016. The grantor is a Florida religious organization. The prior deed originated in Madison County. Acknowledgment was by a Florida notary. No title examination was performed. The property\'s current assessed value is $742,800. |||WHY FLAGGED: The stated consideration of $40,000 for a property now assessed at $742,800 warrants review of whether the transfer reflected fair market value. The grantor is a religious nonprofit; the grantee is a private LLC. If a charitable or religious asset was transferred below market value, applicable nonprofit governance rules and IRS private benefit guidance may be relevant. |||QUESTIONS THAT ARISE: What was the fair market value of the property at time of transfer? What was the relationship, if any, between Murray Hill Baptist Church and New Day Holdings LLC or its principals? Was the transfer reviewed and approved by the church governing body? Was any consideration provided beyond the stated $40,000?'
+},
+
+/* ══════════════════════════════════════════
+   2017
+══════════════════════════════════════════ */
+{
+  year: 2017, date: '01/27/2017',
+  prop: 'MULTI', addr: 'Multiple Properties',
+  type: 'assess', subtype: 'reappraisal',
+  entity: 'other',
+  headline: 'RAPP / Commercial Reappraisal — Multiple Properties Updated',
+  sub: 'PROP-004 · PROP-005 · PROP-006 · PROP-007 · PROP-008 · PROP-009 · PROP-019 · PROP-020',
+  price: '', priceClass: '',
+  details: {
+    '3 Dixon Dr': '$142,700 (land $25,500 + bldg $117,200)',
+    '15 Florida Ave': '$132,000 (land $31,400 + bldg $98,000 + feat $2,600)',
+    '18 Dixon Dr': '$189,600 (land $32,900 + bldg $156,700)',
+    '19 Florida Ave': '— (not yet in Value History for 2017)',
+    '20 Florida Ave': '$143,100 [Commercial Reappraisal, not RAPP]',
+    '22 Kitazuma Rd': '$190,500 (land $25,800 + bldg $164,700)',
+    '25 Dunsmore Ave': '$253,900 [Commercial Reappraisal] — FLAT UNTIL 2026',
+    '35 Florida Ave': '$259,800 (land $31,200 + bldg $228,600)',
+    '12 Florida Ave (PROP-020)': '$562,300 [Commercial Reappraisal] (land $31,300 + bldg $531,000) — first assessment under NDH ownership'
+  }
+},
+{
+  year: 2017, date: '05/03/2017',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'permit', subtype: 'permit',
+  entity: 'newday',
+  headline: 'Commercial Repair / Upfit Permit — EXPIRED — 12 Florida Ave',
+  sub: 'Permit expired 05/03/2017 — work not completed or not inspected within permit period',
+  price: '', priceClass: '',
+  details: { 'Property': '12 Florida Ave (PROP-020)', 'Event': 'Commercial Repair or Upfit Permit — EXPIRED', 'Date': '05/03/2017', 'Owner': 'New Day Holdings LLC', 'Note': 'Permit expired without CO. A subsequent upfit permit issued 2020 obtained CO (01/31/2020). Suggests renovation work began and either stalled or was restarted under a new permit.' }
+},
+{
+  year: 2017, date: '04/17/2017',
+  prop: 'PROP-003', addr: '21 Florida Ave',
+  type: 'permit', subtype: 'co',
+  entity: 'other',
+  headline: 'Renovation CO Issued — 21 Florida Ave',
+  sub: 'Certificate of Occupancy following renovation',
+  price: '', priceClass: '',
+  details: { 'Property': '21 Florida Ave (PROP-003)', 'Event': 'Renovation Certificate of Occupancy Issued', 'Date': '04/17/2017', 'Note': 'Assessment updated in 2018 General Parcel Review reflecting renovation' }
+},
+{
+  year: 2017, date: '04/08/2017', recorded: 'rec. 04/10/2017 3:06 PM',
+  prop: 'PROP-007', addr: '19 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'David Oscar Fisher &amp; Donna Maria Fisher → New Day Holdings LLC',
+  sub: 'BK 5537 PG 1753 · WDT · Norman V. Schaich (Atty = Notary) · Primary Residence',
+  price: '$25,000', priceClass: 'low',
+  details: {
+    'Deed Ref': 'BK 5537 PG 1753', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '04/08/2017', 'Recorded': '04/10/2017 3:06 PM',
+    'Price': '$25,000 (Yes — Qualified)', 'Excise Tax': '$50.00', 'Fee': '$76.00',
+    'Grantor': 'David Oscar Fisher &amp; wife Donna Maria Fisher',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': '2B Huntsman Place, Asheville NC 28801',
+    'Attorney': 'Norman V. Schaich, licensed NC attorney — Mail to: David R. Payne Law Firm, 7 N Main St, Marshall NC 28753',
+    'Notary': 'Norman V. Schaich',
+    'Atty = Notary': 'YES ⚠',
+    'Commission Exp': '11/23/2018 (Valid)',
+    'Notary County': 'Buncombe',
+    'Prior Deed': 'BK 4893 PG 382',
+    'Lots': 'Tract A — Plat Bk 172 Pg 180',
+    'Primary Res': 'STATED ON DEED — Grantors\' primary residence',
+    'Current Value': '$639,100 (as of 05/18/2026)',
+    'Same Day': 'Same grantor, atty, notary, same day as PROP-010 (BK 5537 PG 1756)'
+  },
+  flagNote: 'FLAG: Possible nominal-consideration transfer of declared primary residence |||SOURCE: Buncombe County deed record BK 5537 PG 1753, rec. 04/10/2017; BK 5537 PG 1756 (same parties, same date) |||OBSERVED: Deed records show 19 Florida Ave (Tract A) transferred from David Oscar Fisher and Donna Maria Fisher to New Day Holdings LLC on 04/08/2017 for stated consideration of $25,000. The deed identifies the property as the grantors\' primary residence. The same attorney (Norman V. Schaich) served as the notary. The same grantors transferred a second parcel (23 Florida Ave, Tract C) to the same grantee for $0 in a deed recorded one minute later (BK 5537 PG 1756). Current assessed value: $639,100. |||WHY FLAGGED: The stated consideration of $25,000 for a declared primary residence, combined with the simultaneous $0 transfer of a second parcel by the same grantors, warrants review of whether these were arm\'s-length transactions and whether the grantors received independent legal representation. The attorney-as-notary arrangement means a single individual served in two roles simultaneously. |||QUESTIONS THAT ARISE: Did the Fishers receive independent legal representation? What was the fair market value of both parcels at time of transfer? Was any non-cash consideration provided — debt relief, housing arrangements, or other benefits? What is the current status of David and Donna Fisher?'
+},
+{
+  year: 2017, date: '04/08/2017', recorded: 'rec. 04/10/2017 3:07 PM',
+  prop: 'PROP-010', addr: '23 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'David Oscar Fisher &amp; Donna Maria Fisher → New Day Holdings LLC',
+  sub: 'BK 5537 PG 1756 · WDT · Norman V. Schaich (Atty = Notary) · $0 · Primary Residence',
+  price: '$0', priceClass: 'zero',
+  details: {
+    'Deed Ref': 'BK 5537 PG 1756', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '04/08/2017', 'Recorded': '04/10/2017 3:07 PM',
+    'Price': '$0 (No — Not Qualified)', 'Excise Tax': '$0.00', 'Fee': '$26.00',
+    'Grantor': 'David Oscar Fisher &amp; wife Donna Maria Fisher',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': '2B Huntsman Place, Asheville NC 28801',
+    'Attorney': 'Norman V. Schaich — Mail to: David R. Payne Law Firm, Marshall NC',
+    'Notary': 'Norman V. Schaich',
+    'Atty = Notary': 'YES ⚠',
+    'Commission Exp': '11/23/2018 (Valid)',
+    'Notary County': 'Buncombe',
+    'Prior Deed': 'BK 4893 PG 382',
+    'Lots': 'Tract C — Plat Bk 172 Pg 180',
+    'Primary Res': 'STATED ON DEED — Grantors\' primary residence',
+    'Current Value': '$417,500 (as of 05/18/2026)',
+    'Same Transaction': 'Same grantor, atty, notary as BK 5537 PG 1753 (Tract A / 19 FL Ave, $25,000)'
+  },
+  flagNote: 'FLAG: Nominal-consideration transfer of declared primary residence — $0 stated consideration |||SOURCE: Buncombe County deed record BK 5537 PG 1756, rec. 04/10/2017; BK 5537 PG 1753 (same parties, same date) |||OBSERVED: Deed records show 23 Florida Ave (Tract C) transferred from David Oscar Fisher and Donna Maria Fisher to New Day Holdings LLC on 04/08/2017 for stated consideration of $0. The deed identifies the property as the grantors\' primary residence. This instrument was recorded one minute after BK 5537 PG 1753 (19 Florida Ave, $25,000) and involved identical parties, attorney, notary, and prior deed reference. Combined stated consideration for both parcels of the Fishers\' primary residence: $25,000. Current assessed value of this parcel: $417,500. |||WHY FLAGGED: The transfer of a declared primary residence for $0, in combination with the simultaneous $25,000 transfer of a second parcel, warrants review of the full economic arrangement and whether the grantors\' interests were protected. |||QUESTIONS THAT ARISE: Were both deeds part of a single arranged transaction? Was any consideration provided for either parcel outside the deed instruments? Did the Fishers receive independent legal counsel?'
+},
+{
+  year: 2017, date: '04/10/2017',
+  prop: 'PROP-003', addr: '21 Florida Ave',
+  type: 'deed', subtype: 'history',
+  entity: 'other',
+  headline: 'Unknown → Jean &amp; Terry Dalton (presumed)',
+  sub: 'BK 5537 PG 1734 · WDT · Not Yet Pulled',
+  price: '$350,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 5537 PG 1734', 'Instrument': 'WDT', 'Price': '$350,000',
+    'Valid Sale': 'Yes — Qualified', 'Grantee': 'Jean &amp; Terry Dalton (presumed)',
+    'Source': 'Assessment transfer history only', 'Status': 'Not yet pulled',
+    'Note': 'Same date as Fisher deeds; Daltons confirmed as owners via 2022 confirmed deed'
+  }
+},
+
+/* ══════════════════════════════════════════
+   2018
+══════════════════════════════════════════ */
+{
+  year: 2018, date: '03/19/2018',
+  prop: 'PROP-003', addr: '21 Florida Ave',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'other',
+  headline: 'General Parcel Review — 21 Florida Ave Assessment Updated',
+  sub: 'Triggered by 04/17/2017 Renovation CO · Land $30,900 + Bldg $300,900 = $331,800',
+  price: '$331,800', priceClass: '',
+  details: {
+    'Property': '21 Florida Ave (PROP-003)', 'Reason': 'General Parcel Review (post-renovation)',
+    'Trigger': 'Renovation CO Issued 04/17/2017',
+    'New Total': '$331,800', 'Land': '$30,900', 'Building': '$300,900'
+  }
+},
+{
+  year: 2018, date: '10/08/2018',
+  prop: 'PROP-008', addr: '20 Florida Ave',
+  type: 'permit', subtype: 'permit',
+  entity: 'newday',
+  headline: 'Residential Renovation Permit Issued — 20 Florida Ave',
+  sub: 'Assessment updated in 2020 General Parcel Review reflecting renovation',
+  price: '', priceClass: '',
+  details: { 'Property': '20 Florida Ave (PROP-008)', 'Event': 'Residential Renovation Permit Issued', 'Date': '10/08/2018', 'Owner at Time': 'New Day Holdings LLC (acquired 12/2016)', 'Assessment Impact': 'Building value increased from $114,600 to $348,700 in 2020 GPR' }
+},
+
+/* ══════════════════════════════════════════
+   2019
+══════════════════════════════════════════ */
+{
+  year: 2019, date: '03/15/2019',
+  prop: 'PROP-010', addr: '23 Florida Ave',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'newday',
+  headline: 'General Parcel Review — 23 Florida Ave',
+  sub: 'Triggered by New Construction CO 06/19/2018 · $182,200 total',
+  price: '$182,200', priceClass: '',
+  details: {
+    'Property': '23 Florida Ave (PROP-010)', 'Reason': 'General Parcel Review',
+    'Trigger': 'New Construction CO Issued 06/19/2018',
+    'New Total': '$182,200', 'Land': '$28,200', 'Building': '$154,000',
+    'Owner at Time': 'New Day Holdings LLC'
+  }
+},
+{
+  year: 2019, date: '03/29/2019', recorded: 'rec. 04/10/2019 4:46 PM',
+  prop: 'PROP-005', addr: '15 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'mgmt', flagged: true,
+  headline: 'Ganymede LLC + Harry J. &amp; Katharine Petrequin → The Management Group LLC',
+  sub: 'BK 5759 PG 1741 · WDM · Ronald E. Sneed · Grantee Address Crossed Out / Replaced with PO Box 9568',
+  price: '$275,000', priceClass: 'low',
+  details: {
+    'Deed Ref': 'BK 5759 PG 1741', 'Instrument': 'WDM — Warranty Deed Misc.',
+    'Transfer Date': '03/29/2019', 'Recorded': '04/10/2019 4:46 PM',
+    'Price': '$275,000 (No — Not Qualified)', 'Excise Tax': '$550.00', 'Fee': '$576.00',
+    'Grantor': 'Ganymede LLC (Harry J. Petrequin Jr., Member/Manager) AND Harry J. Petrequin Jr. &amp; Katharine M. Petrequin',
+    'Grantee': 'The Management Group LLC (NC)',
+    'Grantee Address': 'Originally 1944 Hendersonville Rd Ste E1 — CROSSED OUT, replaced with PO Box 9568, Asheville NC 28815',
+    'Attorney': 'Ronald E. Sneed, licensed NC attorney',
+    'Notary 1': 'Randi Runkles — Buncombe County, exp. 05/06/2020 (for Ganymede/Petrequin Jr.)',
+    'Notary 2': 'Rita Walsh FL — Volusia County FL, exp. 11/16/2019 (for K. Petrequin)',
+    'Atty = Notary': 'NO',
+    'Prior Deed': 'BK 3918 PG 499',
+    'Lots': 'Lot 430 + PIN 0629-86-2456-00000',
+    'Plat': 'Plat Bk 154 Pg 50 / Plat Bk 196 Pg 24',
+    'Primary Res': 'Not included',
+    'Current Value': '$605,600 (as of 05/18/2026)'
+  },
+  flagNote: 'FLAG: Possible related-party indicator / shared address between nominally separate LLCs|||SOURCE: Buncombe County deed record BK 5759 PG 1741, rec. 04/10/2019|||OBSERVED: Deed records show 15 Florida Ave transferred from Ganymede LLC and Harry J. and Katharine Petrequin to The Management Group LLC for stated consideration of $275,000 on 03/29/2019. The grantee address field on the recorded instrument was originally written as 1944 Hendersonville Rd Ste E1 — an address associated with the transaction\'s law firm, Barnwell and Long PLLC — and then crossed out and replaced with PO Box 9568, Asheville NC 28815. PO Box 9568 is the same address used by New Day Holdings LLC across multiple transactions in this portfolio. The same PO Box subsequently appears on the Dunsmore LLC acquisition (BK 6473 PG 652, 2025).|||WHY FLAGGED: A hand-corrected address on a recorded instrument is an anomaly. The shared PO Box between The Management Group LLC and New Day Holdings LLC may indicate a shared principal, shared operational structure, or common control between entities that present as separate parties in successive transactions.|||QUESTIONS THAT ARISE: Do The Management Group LLC and New Day Holdings LLC share common ownership or management? What is the significance of PO Box 9568 and who controls it? Are the individuals identified as members or managers of these LLCs the same persons?'
+},
+{
+  year: 2019, date: '05/06/2019', recorded: 'rec. 05/13/2019 8:47 AM',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'Jeffrey A. Wallace (California) → New Day Holdings LLC',
+  sub: 'BK 5769 PG 208 · WDT · Ronald E. Sneed / Harry Marsh Law · California Notary',
+  price: '$370,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 5769 PG 208', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '05/06/2019', 'Recorded': '05/13/2019 8:47 AM',
+    'Price': '$370,000 (Yes — Qualified)', 'Excise Tax': '$740.00', 'Fee': '$766.00',
+    'Grantor': 'Jeffrey A. Wallace (signed in California)',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': 'PO Box 9568, Asheville NC 28815',
+    'Attorney': 'Ronald E. Sneed, licensed NC attorney — mail to: Harry Marsh Law, 10550 Independence Pointe Pkwy Ste 302, Matthews NC 28105',
+    'Notary': 'Karen L. Story — Plumas County CA, Commission #2211064, exp. 09/20/2021',
+    'Atty = Notary': 'NO',
+    'Notary Jurisdiction': 'California (Plumas County)',
+    'Submitted By': 'Harry Marsh Law (electronically)',
+    'Prior Deed': 'BK 4390 PG 1921',
+    'Lots': 'Lots 433 &amp; 434',
+    'Plat': 'Plat Bk 154 Pg 50-51; Plat Bk 32 Pg 48 &amp; 50',
+    'Primary Res': 'Not included',
+    'Current Value': '$634,600 (as of 05/18/2026)'
+  },
+  flagNote: 'FLAG: Jurisdictional anomaly — out-of-state execution and notarization / possible related-party indicator |||SOURCE: Buncombe County deed record BK 5769 PG 208, rec. 05/13/2019 |||OBSERVED: Deed records show 35 Florida Ave transferred from Jeffrey A. Wallace (signing in California) to New Day Holdings LLC for stated consideration of $370,000 on 05/06/2019. The acknowledgment was taken by a California notary (Plumas County). The instrument was submitted electronically by Harry Marsh Law (Matthews, NC) rather than Barnwell and Long PLLC. The grantee address is PO Box 9568, Asheville NC 28815. |||WHY FLAGGED: The use of an out-of-state notary and a different law firm for the submission — while the grantee address matches the New Day Holdings network address — is an anomaly relative to the pattern of other portfolio acquisitions. |||QUESTIONS THAT ARISE: What is the relationship, if any, between Jeffrey A. Wallace and New Day Holdings LLC or its principals? Was this an arm\'s-length transaction at fair market value?'
+},
+
+/* ══════════════════════════════════════════
+   2020
+══════════════════════════════════════════ */
+{
+  year: 2020, date: '01/31/2020',
+  prop: 'PROP-020', addr: '12 Florida Ave',
+  type: 'permit', subtype: 'co',
+  entity: 'newday',
+  headline: 'Commercial Repair / Upfit CO Issued — 12 Florida Ave',
+  sub: 'Second permit attempt successful · Renovation of The Center under NDH ownership',
+  price: '', priceClass: '',
+  details: {
+    'Property': '12 Florida Ave (PROP-020) — The Center',
+    'Event': 'Commercial Repair or Upfit Certificate of Occupancy Issued',
+    'Date': '01/31/2020',
+    'Owner': 'New Day Holdings LLC (since 12/22/2016)',
+    'Prior Permit': 'Commercial Repair/Upfit permit expired 05/03/2017 — this CO reflects a second permit cycle',
+    'Assessment Impact': '2022 General Parcel Review: $700,700 → $751,400 (+$50,700); 2026 Reappraisal: $914,100'
+  }
+},
+{
+  year: 2020, date: '02/05/2020',
+  prop: 'PROP-013 / PROP-014', addr: '28 &amp; 30 Kitazuma Rd',
+  type: 'permit', subtype: 'co',
+  entity: 'newday',
+  headline: 'Residential New Construction CO Issued — 28 &amp; 30 Kitazuma Rd',
+  sub: 'Two new builds completed on same day (New Day Holdings LLC owned both parcels)',
+  price: '', priceClass: '',
+  details: {
+    'Properties': '28 Kitazuma Rd (PROP-013) + 30 Kitazuma Rd (PROP-014)',
+    'Event': 'Residential New Construction Certificates of Occupancy — both issued 02/05/2020',
+    'Owner at Time': 'New Day Holdings LLC',
+    'Building Type': '4BR/2BA, 2,119 sq ft (both identical per assessment)',
+    'Assessment Impact': 'Both properties assessed at $429,300–$429,700 after completion'
+  }
+},
+{
+  year: 2020, date: '03/05/2020', recorded: 'rec. 03/09/2020 4:21 PM',
+  prop: 'PROP-006', addr: '18 Dixon Dr',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday',
+  headline: 'Van Ray Lawing &amp; Pamela Gail Lawing → New Day Holdings LLC',
+  sub: 'BK 5872 PG 1517 · WDT · Barnwell &amp; Long · Grantee PO Box 9568',
+  price: '$310,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 5872 PG 1517', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '03/05/2020', 'Recorded': '03/09/2020 4:21 PM',
+    'Price': '$310,000 (No — Not Qualified)', 'Excise Tax': '$620.00', 'Fee': '$646.00',
+    'Grantor': 'Van Ray Lawing &amp; Pamela Gail Lawing',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': 'PO Box 9568, Asheville NC 28815',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC',
+    'Notary': 'Stephen Barnwell (Barnwell &amp; Long notary seal)',
+    'Atty = Notary': 'NO (seal only)',
+    'Commission Exp': '05/12/2020 (Valid)',
+    'Prior Deed': 'BK 2010 PG 703 / BK 3261 PG 211',
+    'Lots': 'Lots 403 &amp; 405 (Ridgecrest/Bluemont) + NCDOT Tract Two',
+    'Plat': 'Plat Bk 154 Pg 50',
+    'Title Exam': 'No title examination performed',
+    'Current Value': '$611,600 — still held by New Day Holdings LLC'
+  }
+},
+{
+  year: 2020, date: '03/19/2020',
+  prop: 'PROP-005 / PROP-008 / PROP-019', addr: 'Multiple',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'other',
+  headline: 'General Parcel Review — Three Properties Updated',
+  sub: '15 Florida Ave · 20 Florida Ave · 35 Florida Ave',
+  price: '', priceClass: '',
+  details: {
+    '15 Florida Ave': '$163,500 (land $31,400 + bldg $129,500 + feat $2,600) — change +$31,500',
+    '20 Florida Ave': '$377,200 (land $28,500 + bldg $348,700) — change +$234,100 [renovation reflected]',
+    '35 Florida Ave': '$287,000 (land $31,200 + bldg $255,800) — change +$27,200'
+  }
+},
+{
+  year: 2020, date: '07/2020', recorded: 'rec. 08/11/2020 8:51 AM',
+  prop: 'PROP-010', addr: '23 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'chambers', flagged: true,
+  headline: 'New Day Holdings LLC → Andrew Brian &amp; Charity Arlene Chambers',
+  sub: 'BK 5933 PG 1367 · WDT · Barnwell &amp; Long · Emily O. Dimitris signs · Commission expires day of signing',
+  price: '$302,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 5933 PG 1367', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': 'July 2020', 'Recorded': '08/11/2020 8:51 AM',
+    'Price': '$302,000 (Yes — Qualified)', 'Excise Tax': '$604.00', 'Fee': '$630.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Andrew Brian Chambers &amp; Charity Arlene Chambers',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC',
+    'Notary': 'Stephen Barnwell',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '08/12/2020 — EXPIRES THE DAY AFTER SIGNING ⚠',
+    'Prior Deed': 'BK 5537 PG 1756',
+    'Lots': 'Tract C — Plat Bk 172 Pg 180',
+    'Title Exceptions': 'Easements/ROW of record; Ad valorem taxes 2020; Access easement to Florida Ave',
+    'Current Value': '$417,500'
+  },
+  flagNote: 'FLAG: Procedural irregularities — incomplete deed date, notary commission timing, attorney-as-notary|||SOURCE: Buncombe County deed record BK 5933 PG 1367, rec. 08/11/2020|||OBSERVED: Deed records show 23 Florida Ave transferred from New Day Holdings LLC (signed by Emily O. Dimitris, Member-Manager) to Andrew and Charity Chambers for stated consideration of $302,000. The deed date is recorded as \'July 2020\' with no day specified. The notary\'s commission (Stephen Barnwell) expired on 08/12/2020 — the day following recording. The attorney (Stephen Barnwell, Barnwell and Long PLLC) and the notary are the same individual.|||WHY FLAGGED: The omission of the execution day from the deed date is a recordkeeping anomaly. The notary commission was within one day of expiration at the time of recording. The attorney-as-notary arrangement means independent verification of the acknowledgment is limited.|||QUESTIONS THAT ARISE: On what specific date was this deed executed and acknowledged? Was the notarization performed while the commission was valid? Did the Chambers receive independent legal counsel in this transaction?'
+},
+{
+  year: 2020, date: '12/04/2020 3:57 PM', recorded: 'rec. same',
+  prop: 'PROP-001', addr: '11 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'chambers', flagged: true,
+  headline: 'Proventure LLC (Emily O. Dimitris) → Andrew &amp; Charity Chambers',
+  sub: 'BK 5988 PG 1192 · WDT · Blake Long (Atty = Notary) · Primary Residence Checkbox Not Completed',
+  price: '$345,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 5988 PG 1192', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '12/04/2020', 'Recorded': '12/04/2020 3:57 PM',
+    'Price': '$345,000 (Yes — Qualified)', 'Excise Tax': '$690.00', 'Fee': '$716.00',
+    'Grantor': 'Proventure LLC (NC)',
+    'Signed By': 'Emily O. Dimitris, Member-Manager of Proventure LLC',
+    'Grantee': 'Andrew &amp; Charity Chambers',
+    'Attorney': 'Blake Long / Barnwell &amp; Long PLLC, 1944 Hendersonville Rd Ste E1, Asheville',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 5810 PG 581',
+    'Lots': 'Lot A — Plat Bk 203 Pg 172',
+    'Primary Res': 'Checkbox included but NOT COMPLETED',
+    'Current Value': '$444,800'
+  },
+  flagNote: 'FLAG: Possible common-control indicator across multiple LLCs / procedural irregularity|||SOURCE: Buncombe County deed record BK 5988 PG 1192, rec. 12/04/2020|||OBSERVED: Deed records show 11 Florida Ave transferred from Proventure LLC to Andrew and Charity Chambers for stated consideration of $345,000 on 12/04/2020. The deed was signed on behalf of Proventure LLC by Emily O. Dimitris, identified as Member-Manager. Public deed records show Emily O. Dimitris signing as Member-Manager for at least three LLCs active in this portfolio: New Day Holdings LLC, The Management Group LLC, and Proventure LLC. The attorney (Blake Long, Barnwell and Long PLLC) also served as notary. The primary residence checkbox on the instrument was not completed.|||WHY FLAGGED: The appearance of the same individual as Member-Manager across multiple separate LLCs engaged in sequential real estate transactions may indicate a shared or common control structure. The incomplete primary residence checkbox and the attorney-as-notary arrangement are procedural anomalies.|||QUESTIONS THAT ARISE: What is the ownership structure of Proventure LLC, New Day Holdings LLC, and The Management Group LLC? Are these entities under common ownership or control? Do any of these entities have relationships with nonprofit, educational, or charitable organizations operating in the area?'
+},
+{
+  year: 2020, date: '12/04/2020 4:50 PM', recorded: 'rec. same',
+  prop: 'PROP-014', addr: '30 Kitazuma Rd',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'other',
+  headline: 'New Day Holdings LLC → Daniel &amp; Michelle Norment',
+  sub: 'BK 5988 PG 1413 · WDT · Barnwell &amp; Long · Emily Dimitris signs · No Primary Res',
+  price: '$425,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 5988 PG 1413', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': 'December 2020', 'Recorded': '12/04/2020 4:50 PM',
+    'Price': '$425,000 (Yes — Qualified)', 'Excise Tax': '$850.00', 'Fee': '$876.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Daniel Norment &amp; Michelle Norment',
+    'Grantee Address': '30 Kitazuma Road, Black Mountain NC 28711',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 5819 PG 786',
+    'Lots': 'Lot C — Plat Bk 203 Pg 172',
+    'Primary Res': 'Checkbox blank',
+    'Title Exam': 'None',
+    'Current Value': '$544,300'
+  }
+},
+
+/* ══════════════════════════════════════════
+   2021
+══════════════════════════════════════════ */
+{
+  year: 2021, date: '01/29/2021', recorded: 'rec. 01/29/2021 2:27 PM',
+  prop: 'PROP-013', addr: '28 Kitazuma Rd',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden',
+  headline: 'New Day Holdings LLC → Amanda Warden',
+  sub: 'BK 6013 PG 1379 · WDT · Barnwell &amp; Long · Emily Dimitris signs · Primary Res Checkbox Blank',
+  price: '$425,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6013 PG 1379', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '01/29/2021', 'Recorded': '01/29/2021 2:27 PM',
+    'Price': '$425,000 (Yes — Qualified)', 'Excise Tax': '$850.00', 'Fee': '$876.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Grantee Address': '28 Kitazuma Road, Black Mountain NC 28711',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC',
+    'Notary': 'Heather L. Sprude',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Henderson',
+    'Commission Exp': '02/16/2025 (Valid)',
+    'Prior Deed': 'BK 5819 PG 786',
+    'Lots': 'Lot D — Plat Bk 203 Pg 172',
+    'Primary Res': 'Checkbox blank',
+    'Title Exam': 'None',
+    'Current Value': '$544,100'
+  }
+},
+{
+  year: 2021, date: '02/01/2021',
+  prop: 'MULTI', addr: 'Multiple Properties',
+  type: 'assess', subtype: 'reappraisal',
+  entity: 'other',
+  headline: 'RAPP Reappraisal — Portfolio-Wide Assessment Update',
+  sub: 'Significant increases across all properties tracked',
+  price: '', priceClass: '',
+  details: {
+    '11 Florida Ave': '$346,900 (land $28,700 + bldg $318,200)',
+    '13 Florida Ave': '$29,200 — land only, building not yet built',
+    '21 Florida Ave': '$517,200 (land $30,900 + bldg $486,300) — +$185,400',
+    '22 Kitazuma Rd': '$291,500 (land $25,800 + bldg $265,700) — +$101,000',
+    '23 Florida Ave': '$280,600 (land $28,200 + bldg $252,400) — +$98,400',
+    '25 Dunsmore Ave': '$253,900 — NO CHANGE (Commercial Reappraisal)',
+    '28 Kitazuma Rd': '$429,300 (land $27,800 + bldg $401,500) — new construction',
+    '30 Kitazuma Rd': '$429,700 (land $28,200 + bldg $401,500) — new construction',
+    '35 Florida Ave': '$442,100 (land $31,200 + bldg $410,900) — +$155,100',
+    '3 Dixon Dr': '$213,600 (land $25,500 + bldg $188,100) — +$70,900',
+    '15 Florida Ave': '$244,600 (land $31,400 + bldg $210,500 + feat $2,700) — +$81,100',
+    '18 Dixon Dr': '$616,200 (land $32,900 + bldg $583,300) — +$426,600',
+    '19 Florida Ave': '$29,600 — land only, building not yet built',
+    '20 Florida Ave': '$594,400 [Commercial Reappraisal] (land $28,500 + bldg $565,900)'
+  }
+},
+{
+  year: 2021, date: '05/14/2021',
+  prop: 'PROP-002', addr: '13 Florida Ave',
+  type: 'permit', subtype: 'co',
+  entity: 'newday',
+  headline: 'New Construction CO Issued — 13 Florida Ave',
+  sub: 'Assessment updated 02/09/2022 (+$398,100 building value)',
+  price: '', priceClass: '',
+  details: { 'Property': '13 Florida Ave (PROP-002, Lot B)', 'Event': 'New Construction Certificate of Occupancy', 'Date': '05/14/2021', 'Owner at Time': 'Amanda Warden (purchased from New Day Holdings 11/02/2021)', 'Assessment Impact': 'GPR 02/09/2022: $29,200 → $427,300 (+$398,100)' }
+},
+{
+  year: 2021, date: '11/02/2021', recorded: 'rec. 11/02/2021 2:38 PM',
+  prop: 'PROP-002', addr: '13 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'New Day Holdings LLC → Amanda Warden',
+  sub: 'BK 6142 PG 1365 · WDT · Barnwell &amp; Long · Emily Dimitris signs · NO ACQUISITION DEED FOUND',
+  price: '$485,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6142 PG 1365', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '11/02/2021', 'Recorded': '11/02/2021 2:38 PM',
+    'Price': '$485,000 (Yes — Qualified)', 'Excise Tax': '$970.00', 'Fee': '$996.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC, Asheville NC',
+    'Notary': 'Stephen Barnwell',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '08/23/2025 (Valid)',
+    'Prior Deed': 'BK 5859 PG 482',
+    'Lots': 'Lot B — Plat Bk 203 Pg 172',
+    'Primary Res': 'Not included',
+    'Current Value': '$522,400'
+  },
+  flagNote: 'FLAG: Possible gap in chain of title — no acquisition deed identified for grantor|||SOURCE: Buncombe County deed record BK 6142 PG 1365, rec. 11/02/2021; prior deed cited as BK 5859 PG 482|||OBSERVED: Deed records show 13 Florida Ave (Lot B) transferred from New Day Holdings LLC to Amanda Warden for stated consideration of $485,000 on 11/02/2021. The deed cites BK 5859 PG 482 as the prior instrument. No deed transferring Lot B to New Day Holdings LLC has been identified in publicly available records prior to this conveyance.|||WHY FLAGGED: A grantor must hold title at the time of conveyance. If the prior deed (BK 5859 PG 482) does not show New Day Holdings LLC acquiring Lot B, the completeness of the chain of title warrants review.|||QUESTIONS THAT ARISE: Does BK 5859 PG 482 reflect an acquisition of Lot B by New Day Holdings LLC? If so, from whom, for what consideration, and on what date? If not, what is the basis for New Day Holdings LLC\'s conveyance of this parcel?'
+},
+
+/* ══════════════════════════════════════════
+   2022
+══════════════════════════════════════════ */
+{
+  year: 2022, date: '02/09/2022',
+  prop: 'PROP-002', addr: '13 Florida Ave',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'warden',
+  headline: 'General Parcel Review — 13 Florida Ave Assessment Updated',
+  sub: 'New Construction CO (05/14/2021) reflected · $29,200 → $427,300 (+$398,100)',
+  price: '$427,300', priceClass: '',
+  details: {
+    'Property': '13 Florida Ave (PROP-002)', 'Reason': 'General Parcel Review (new construction)',
+    'Trigger': 'CO Issued 05/14/2021', 'Land': '$29,200', 'Building': '$398,100',
+    'New Total': '$427,300', 'Change': '+$398,100',
+    'Owner at Time': 'Amanda Warden (since 11/02/2021)'
+  }
+},
+{
+  year: 2022, date: '03/29/2022', recorded: 'rec. 03/29/2022 2:11 PM',
+  prop: 'PROP-005', addr: '15 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'chambers',
+  headline: 'The Management Group LLC (Emily O. Dimitris) → Andrew &amp; Charity Chambers',
+  sub: 'BK 6201 PG 1299 · WDT · Blake Long atty / Stephen Barnwell notary · No Title Exam',
+  price: '$475,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6201 PG 1299', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '03/29/2022', 'Recorded': '03/29/2022 2:11 PM',
+    'Price': '$475,000 (Yes — Qualified)', 'Excise Tax': '$950.00', 'Fee': '$976.00',
+    'Grantor': 'The Management Group LLC (NC)',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Andrew Chambers &amp; Charity Chambers',
+    'Attorney': 'Blake Long / Barnwell &amp; Long PLLC, 2000 Hendersonville Rd Ste A',
+    'Notary': 'Stephen Barnwell',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '08/27/2025 (Valid)',
+    'Prior Deed': 'BK 5759 PG 1741',
+    'Lots': 'Lot 430 — Plat Bk 196 Pg 24',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Current Value': '$605,600'
+  }
+},
+{
+  year: 2022, date: '05/11/2022', recorded: 'rec. 05/12/2022 1:04 PM',
+  prop: 'PROP-019', addr: '35 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'New Day Holdings LLC (Emily O. Dimitris) → Amanda Warden',
+  sub: 'BK 6218 PG 925 · WDT · Blake Long (Atty = Notary) · Deed Day Blank',
+  price: '$625,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6218 PG 925', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '05/11/2022', 'Recorded': '05/12/2022 1:04 PM',
+    'Price': '$625,000 (Yes — Qualified)', 'Excise Tax': '$1,250.00', 'Fee': '$1,276.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Grantee Address': '36 Falcon Ridge Road, Black Mountain NC 28711',
+    'Attorney': 'Blake Long / Barnwell &amp; Long PLLC',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 5769 PG 208',
+    'Lots': 'Lots 433 &amp; 434 — Plat Bk 154 Pg 50',
+    'Deed Date': 'May 2022 — DAY LEFT BLANK ⚠',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Current Value': '$634,600'
+  },
+  flagNote: 'FLAG: Procedural irregularity — incomplete execution date / attorney-as-notary|||SOURCE: Buncombe County deed record BK 6218 PG 925, rec. 05/12/2022|||OBSERVED: Deed records show 35 Florida Ave transferred from New Day Holdings LLC (signed by Emily O. Dimitris, Member-Manager) to Amanda Warden for stated consideration of $625,000. The deed body states \'May 2022\' with the execution day left blank. The attorney (Blake Long, Barnwell and Long PLLC) and notary are the same individual. No title examination was performed. This is one of four properties Warden later transferred to Fire Holdings LLC (her own LLC) for $0 in December 2024 (BK 6453 PG 1147).|||WHY FLAGGED: An incomplete execution date on a recorded instrument is a procedural anomaly. The attorney-as-notary arrangement on a transaction where the attorney represents one party limits independent verification.|||QUESTIONS THAT ARISE: On what specific date was this instrument executed and acknowledged? Is the instrument valid as recorded given the incomplete date? What is the relationship, if any, between New Day Holdings LLC and Amanda Warden?'
+},
+{
+  year: 2022, date: '05/2022 (day blank)', recorded: 'rec. 05/26/2022 2:10 PM',
+  prop: 'PROP-015,PROP-015L1,PROP-016,PROP-017,PROP-018', addr: '101→105 E. College St.',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'mgmt', flagged: true,
+  headline: 'Carolina Ministries of the Church of God Inc. → The Management Group LLC',
+  sub: 'BK 6223 PG 1116 · WDT · $0 · Deed Day Blank · Notary County Mismatch CONFIRMED · Parcel Later Renumbered 101→105',
+  price: '$0', priceClass: 'zero',
+  details: {
+    'Deed Ref': 'BK 6223 PG 1116 (Pages 1116–1118)', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': 'DAY BLANK — "__ day of May, 2022" ⚠', 'Recorded': '05/26/2022 2:10:33 PM',
+    'Price': '$0 (No — Not Qualified) — Excise Tax Exempt; Revenue Tax $0',
+    'Grantor': 'Carolina Ministries of the Church of God, Inc. — NC Non-Profit Corporation',
+    'Grantor Address': 'P.O. Box 837, Pineville NC 28134',
+    'Signed By': 'Michael Claypool, President',
+    'Grantee': 'The Management Group, LLC — a North Carolina limited liability company',
+    'Grantee Address on Deed': '101 E College St., Black Mountain NC 28711',
+    'Current Address': '105 E. College St. — CHANGED after subdivision/replat ⚠',
+    'Parcel on Deed': '0609-94-7394-00000 (= 060994739400000)',
+    'Current Parcel': '060994842500000 — RENUMBERED after replat ⚠',
+    'Attorney': 'Anna V. Stearns / Sneed &amp; Stearns P.A. (File 22-037.PS)',
+    'Notary': 'Brayan Loor — commission exp. June 19, 2026',
+    'Notary County on Acknowledgment': 'States BUNCOMBE COUNTY ⚠',
+    'Notary Seal': 'Rubber stamp reads MECKLENBURG CO, NC ⚠ — CONFIRMED ON DOCUMENT',
+    'Atty = Notary': 'NO',
+    'Mail/Box To': 'Barnwell &amp; Long, 2000 Hendersonville Road, Asheville NC 28803 ⚠',
+    'Submitted By': 'Barnwell &amp; Long PLLC (electronically)',
+    'Title Exam': 'TITLE NOT EXAMINED BY PREPARER — stated on face of deed',
+    'Prior Deed': 'BK 4735 PG 833 (how church acquired it)',
+    'Lots': 'Tracts A &amp; B — Plat Book 227 Page 11',
+    'Primary Res': 'Not included — stated on deed',
+    'Building (confirmed)': '1980 build · 7,236 sq ft · CUST quality · 6BR/4.5BA · 1-story conventional · Heat w/ A/C',
+    'Assessment 2023': '$1,714,000 (General Parcel Review 03/01/2023) — Land $83,100 + Bldg $1,630,900',
+    'Assessment 2026': '$1,455,500 (RAPP Reappraisal 02/27/2026) — Land $124,200 + Bldg $1,331,300 — DECREASED -$258,500 ⚠',
+    'No Permit Activity': 'No recent permits on record',
+    'Mgmt Group Address History': '① 1944 Hendersonville Rd Ste E1 (crossed out on BK 5759, Apr 2019) → ② PO Box 9568 (replacement on same deed) → ③ 101 E College St (listed as grantee address ON THIS DEED) → ④ 34 Goldmont St, Black Mountain (current county assessment) ⚠',
+    'Pre-Occupancy Flag': 'Grantee address on deed is 101 E College St — the property being conveyed. Management Group was already using this address at or before closing, suggesting pre-existing possession or arrangement with Carolina Ministries prior to recorded transfer.',
+    'ACTION — NC SoS Check': 'Pull full filing history for The Management Group LLC at sosnc.gov. If 101 E College St appears in annual reports filed BEFORE 05/26/2022, that is documented proof of prior occupancy. Also check New Day Holdings LLC, Proventure LLC, and Dunsmore LLC filings for address overlaps.',
+    'ACTION — Mar 2022 Deed': 'Pull BK 6201 PG 1299 (Management Group → Chambers, 15 FL Ave, 03/29/2022) to confirm what address Management Group listed as grantor — just 8 weeks before this donation.',
+    'ACTION — Assessment Appeal': 'Request from Buncombe County Assessor whether any appeal was filed on parcel 060994842500000. 2026 reappraisal decreased value by $258,500 in a rising market — unusual without an appeal or adjustment request.',
+    'ACTION — Active Construction': '101/105 E College St lots (Warden-held) have active construction with privacy screening observed. Pull building permits for parcels 060994724200000, 060994716900000, 060994823000000 from Buncombe County permit portal to identify applicant, contractor, and project scope.'
+  },
+  flagNote: 'FLAG: Possible charitable asset transfer to private entity below fair market value / possible private benefit / documentary anomalies|||SOURCE: Buncombe County deed record BK 6223 PG 1116, rec. 05/26/2022; Buncombe County assessment record parcel 060994842500000 (GPR 03/01/2023: $1,714,000; RAPP 02/27/2026: $1,455,500); NC Secretary of State records for The Management Group LLC|||OBSERVED: Deed records show property at 101 E. College St. (subsequently renumbered to 105 E. College St., parcel 060994842500000) transferred from Carolina Ministries of the Church of God, Inc. — a North Carolina nonprofit corporation — to The Management Group LLC — a North Carolina for-profit limited liability company — for stated consideration of $0. The deed body states \'day of May, 2022\' with the execution day left blank. The acknowledgment block states \'Buncombe County\' while the notary rubber stamp seal reads \'Mecklenburg County, NC\' — confirmed on the recorded instrument. The deed was prepared by Sneed and Stearns P.A. but submitted electronically by Barnwell and Long PLLC. The grantee address on the instrument is 101 E. College St. — the same property being transferred. Following the transfer, the parcel was renumbered and the address changed from 101 to 105 E. College St. The Management Group LLC subsequently subdivided the property and sold four carved-off lots to Amanda Warden for combined stated consideration of $1,080,000 between January 2023 and July 2024. The main building (7,236 sq ft, CUST quality, 1980 construction) was retained. The first post-transfer county assessment valued the property at $1,714,000.|||WHY FLAGGED: The transfer of a property assessed at $1,714,000 from a nonprofit corporation to a private for-profit LLC for $0 consideration warrants review under NC nonprofit governance statutes and IRS regulations governing private benefit and inurement from tax-exempt organizations. The county discrepancy between the acknowledgment header and the notary seal is a documentary anomaly that may affect the instrument\'s legal validity. The grantee\'s use of the property\'s own address as its address of record at the time of transfer may indicate a pre-existing occupancy or operational relationship not reflected in the deed. The subsequent monetization of subdivided lots ($1,080,000 in stated proceeds) while retaining the main building may represent private economic benefit derived from a charitable asset without independent oversight or fair market pricing.|||QUESTIONS THAT ARISE: Was the transfer of this property from Carolina Ministries to The Management Group LLC reviewed and approved by an independent board of directors with no conflicts of interest? Was independent legal and financial counsel engaged by the nonprofit? Was a fair market valuation obtained prior to the transfer? Was the transfer reported to the NC Attorney General\'s Charitable Trust Section as required for nonprofit asset dispositions? What was the relationship, if any, between Carolina Ministries of the Church of God and The Management Group LLC or its principals at the time of transfer? Did any individual serve in a governance or operational role at both entities? Was the property in use by The Management Group LLC prior to the recorded transfer date? Has the IRS been notified of this transfer? What is the nature of The Management Group LLC\'s operations — does it have any connection to educational, housing, nonprofit, or federally assisted programs? NOTE: Internal property records identify 105 E. College St. as the Dimitris residence and leadership training / speaker housing facility, suggesting the principal of the grantee LLC may reside in and personally benefit from a property transferred from a nonprofit for $0.'
+},
+{
+  year: 2022, date: 'Late 2022',
+  prop: 'PROP-015', addr: '105 E. College St. (fmr. 101)',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'mgmt', flagged: false,
+  headline: 'Parcel Renumbered &amp; Address Changed — 101 E. College St. → 105 E. College St.',
+  sub: 'Original parcel 0609-94-7394-00000 → new parcel 060994842500000 · Address on deed and prior records: 101 E. College St.',
+  price: '', priceClass: '',
+  details: {
+    'Original Parcel ID': '0609-94-7394-00000 (as listed on deed BK 6223 PG 1116)',
+    'New Parcel ID': '060994842500000 (as shown on current county assessment)',
+    'Original Address': '101 E. College St., Black Mountain NC 28711 (as stated in deed and Exhibit A)',
+    'Current Address': '105 E. College St., Black Mountain NC 28711',
+    'Timing': 'Change occurred between May 2022 (donation recorded) and March 2023 (first GPR showing new parcel number)',
+    'Effect': 'A search for the original address (101 E. College St.) or original parcel ID now returns only the carved-off lots held by Warden — not the main retained building',
+    'Who Requested': 'Unknown — address changes are submitted to county GIS/E-911 addressing authority, typically by the property owner or their attorney',
+    'Note': 'The carved-off lots were also assigned addresses at or near 101 E. College St., further complicating a simple address search'
+  }
+},
+
+{
+  year: 2022, date: '09/09/2022', recorded: 'rec. 09/09/2022 3:22 PM',
+  prop: 'PROP-003', addr: '21 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'other',
+  headline: 'Daltons → Daltons (Tenancy by Entireties Internal Transfer)',
+  sub: 'BK 6257 PG 57 · WDT · $0 · Benjamin T. Many (Atty = Notary, Stone &amp; Christy PA)',
+  price: '$0', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6257 PG 57', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '09/09/2022', 'Recorded': '09/09/2022 3:22 PM',
+    'Price': '$0 (No — Not Qualified)', 'Excise Tax': '$0', 'Fee': '$26.00',
+    'Grantor': 'Jean Crawford Dalton F/K/A Jean C. Briscoe &amp; Terry Dennis Dalton A/K/A Terry D. Dalton',
+    'Grantee': 'Jean Crawford Dalton &amp; Terry Dennis Dalton (tenancy by entireties)',
+    'Attorney': 'Benjamin T. Many / Stone and Christy P.A.',
+    'Notary': 'Benjamin T. Many',
+    'Atty = Notary': 'YES',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '01/20/2027 (Valid)',
+    'Prior Deeds': 'BK 6215/1741; BK 2341/694; Estate 12 E 1179; BK 5537/1734',
+    'Lots': '4 Tracts incl. Tract 4 = 21 Florida Ave — Plat Bk 172 Pg 180',
+    'Note': 'Internal transfer only — creates tenancy by entireties for married couple. Not a network transaction.'
+  }
+},
+{
+  year: 2022, date: '11/01/2022',
+  prop: 'PROP-007', addr: '19 Florida Ave',
+  type: 'permit', subtype: 'co',
+  entity: 'newday',
+  headline: 'New Construction CO Issued — 19 Florida Ave',
+  sub: 'Assessment updated in 2024 General Parcel Review (+$421,800 building value)',
+  price: '', priceClass: '',
+  details: { 'Property': '19 Florida Ave (PROP-007)', 'Event': 'New Construction Certificate of Occupancy', 'Date': '11/01/2022', 'Owner at Time': 'New Day Holdings LLC (since 04/2017)', 'Assessment Impact': '2024 GPR: $29,600 → $451,400 (+$421,800)' }
+},
+{
+  year: 2022, date: '11/02/2022', recorded: 'rec. 11/02/2022 12:29 PM',
+  prop: 'PROP-012', addr: '27 Kitazuma Rd',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'other', flagged: true,
+  headline: 'Danielle DeMarino → RS Construction Group LLC',
+  sub: 'BK 6272 PG 1308 · WDT · Barnwell &amp; Long · No Title Exam · $120,000',
+  price: '$120,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6272 PG 1308', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': 'November 2022', 'Recorded': '11/02/2022 12:29 PM',
+    'Price': '$120,000 (No — Not Qualified)', 'Excise Tax': '$240.00', 'Fee': '$266.00',
+    'Grantor': 'Danielle DeMarino',
+    'Grantee': 'RS Construction Group LLC (NC — SOS ID 1976370, formed 04/23/2020)',
+    'Grantee Member-Manager': 'Richelle Sharick (a/k/a Richelle Schmidt — married name; same person)',
+    'Grantee Personal Connection': 'Richelle Sharick/Schmidt is a personal employee of the Dimitris family [investigator knowledge — confirm before filing]',
+    'Grantee Principal Office': '34 Goldmont St, Black Mountain NC 28711 ⚠ — same address as The Management Group LLC reg. agent office',
+    'Grantee Address': 'PO Box 581, Ridgecrest NC 28770',
+    'Attorney': 'Barnwell &amp; Long PLLC, 2000 Hendersonville Rd',
+    'Notary': 'Brittany Long',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '03/03/2025 (Valid)',
+    'Prior Deed': 'BK 5600 PG 462',
+    'Lots': 'Tract A — Plat Bk 225 Pg 72',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Note': 'First step in a 3-deed chain over ~11 months resulting in +$1,405,000 price increase'
+  },
+  flagNote: 'FLAG: Possible non-arm\'s-length sequential transfers / construction timeline anomaly |||SOURCE: Buncombe County deed records BK 6272 PG 1308 (rec. 11/02/2022) and BK 6340 PG 780 (rec. 08/04/2023) |||OBSERVED: Deed records show 27 Kitazuma Rd transferred from Danielle DeMarino to RS Construction Group LLC for stated consideration of $120,000 on 11/02/2022, prepared by Barnwell and Long PLLC. A new construction certificate of occupancy (the creekside studio — 6,272 sq ft, CUST+ quality, CR zoning) was issued 08/26/2022 — approximately 10 weeks before RS Construction Group LLC\'s purchase — indicating the building was completed under DeMarino\'s ownership. The property will transact twice more at significantly higher prices within the year. |||WHY FLAGGED: RS Construction\'s acquisition of an already-completed building through the same law firm that facilitates multiple subsequent transfers warrants review of whether these were independent arm\'s-length transactions. |||QUESTIONS THAT ARISE: What is the relationship, if any, between RS Construction Group LLC, New Day Holdings LLC, and Barnwell and Long PLLC? Was RS Construction the contractor for the building completed before its purchase? Were all transfers at independently determined fair market value?'
+},
+
+/* ══════════════════════════════════════════
+   2023
+══════════════════════════════════════════ */
+{
+  year: 2023, date: '01/2023', recorded: 'rec. 02/02/2023 12:34 PM',
+  prop: 'PROP-018', addr: '101 E College St (Lot 4)',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'The Management Group LLC (Emily O. Dimitris) → Amanda Warden',
+  sub: 'BK 6293 PG 1297 · WDT · $250,000 · Blake Long (Atty = Notary) · Day Blank · Notary Month Corrected',
+  price: '$250,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6293 PG 1297', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': 'January 2023 (day blank)', 'Recorded': '02/02/2023 12:34 PM',
+    'Price': '$250,000 (No — Not Qualified) — computed from excise ($500 × 500)',
+    'Excise Tax': '$500.00', 'Fee': '$526.00',
+    'Grantor': 'The Management Group LLC (NC)',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Grantee Address': '36 Falcon Ridge Road, Black Mountain NC 28711',
+    'Attorney': 'Blake Long / Barnwell &amp; Long PLLC, 2000 Hendersonville Rd Ste A',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 6223 PG 1116',
+    'Lots': 'Lot 4 — Plat Bk 229 Pg 73',
+    'Deed Date': 'Body states January 2023, day blank. Notary block: month CORRECTED from January to February, initialed CRL ⚠',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Current Value': '$119,500 (land only — no building)'
+  },
+  flagNote: 'FLAG: Procedural irregularities — incomplete deed date, hand-corrected notarization, attorney-as-notary / possible proceeds from charitable asset|||SOURCE: Buncombe County deed record BK 6293 PG 1297, rec. 02/02/2023; BK 6223 PG 1116 (prior charitable transfer)|||OBSERVED: Deed records show a lot at 101 E. College St. (Lot 4 of the E. College St. subdivision) transferred from The Management Group LLC to Amanda Warden for stated consideration of $250,000. The deed body states \'January 2023\' with the day left blank. The notarization block shows the month hand-corrected from January to February with initials \'CRL.\' The deed was recorded February 2, 2023. The attorney (Blake Long, Barnwell and Long PLLC) and notary are the same individual. This lot was carved from the property received from Carolina Ministries of the Church of God for $0 in May 2022 (BK 6223 PG 1116). This same lot was later returned to The Management Group LLC for $0 in April 2026 (BK 6582 PG 1191).|||WHY FLAGGED: The combination of an incomplete execution date and a hand-corrected notarization month raises questions about when the instrument was actually executed and acknowledged. This is the first of four lot sales generating $1,080,000 in stated consideration from a property originally received for $0 from a nonprofit.|||QUESTIONS THAT ARISE: On what specific date was this instrument executed? On what date was it acknowledged before the notary? Who made the correction initialed \'CRL\' and on what date? What was the fair market value of this lot at the time of transfer?'
+},
+{
+  year: 2023, date: '03/01/2023',
+  prop: 'PROP-016,PROP-017,PROP-018', addr: '15 FL Ave · 35 FL Ave · Cottage View · E College',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'other',
+  headline: 'General Parcel Review — Multiple E. College / Warden Properties',
+  sub: 'First assessments for newly created Lots 2, 3, 4 (from church property subdivision)',
+  price: '', priceClass: '',
+  details: {
+    '15 Florida Ave (PROP-005)': '$479,800 (land $31,400 + bldg $448,400) — +$235,200',
+    '35 Florida Ave (PROP-019)': '$595,200 (land $31,200 + bldg $564,000) — +$153,100',
+    '10 Cottage View Dr / Lot 2 (PROP-016)': '$75,400 (land only) — first assessment',
+    '99999 E College St / Lot 3 (PROP-017)': '$69,900 (land only) — first assessment',
+    '101 E College St / Lot 4 (PROP-018)': '$73,600 (land only) — first assessment',
+    '105 E College St / Main Bldg (PROP-015)': '$1,714,000 (land $83,100 + bldg $1,630,900) — first assessment after donation'
+  }
+},
+{
+  year: 2023, date: '03/01/2023',
+  prop: 'PROP-015', addr: '105 E. College St. (fmr. 101)',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'mgmt', flagged: true,
+  headline: 'General Parcel Review — 105 E. College St. First Assessment After Church Donation',
+  sub: '$1,714,000 · Land $83,100 + Building $1,630,900 · Parcel now 060994842500000',
+  price: '$1,714,000', priceClass: 'high',
+  details: {
+    'Property': '105 E. College St. (PROP-015) — formerly 101 E. College St.',
+    'Current Parcel': '060994842500000',
+    'Original Parcel on Deed': '0609-94-7394-00000',
+    'Reason': 'General Parcel Review — first assessment after 05/2022 church donation',
+    'Land Value': '$83,100', 'Building Value': '$1,630,900',
+    'New Total': '$1,714,000',
+    'Owner': 'The Management Group LLC',
+    'Note': 'Parcel renumbered and address changed from 101 to 105 E. College St. as part of subdivision. 2026 reappraisal DECREASED this to $1,455,500 (-$258,500) — unusual direction for a reappraisal.'
+  },
+  flagNote: 'FLAG: Charitable asset value confirmation / post-transfer assessment anomaly |||SOURCE: Buncombe County assessment record parcel 060994842500000 (GPR 03/01/2023; RAPP 02/27/2026); BK 6223 PG 1116 |||OBSERVED: The first Buncombe County assessment following the May 2022 transfer from Carolina Ministries to The Management Group LLC valued parcel 060994842500000 at $1,714,000 (land $83,100, building $1,630,900). The 2026 RAPP reappraisal decreased the assessed value to $1,455,500 — a reduction of $258,500 — in a cycle where comparable residential and mixed-use properties generally increased in value. The parcel was renumbered from 0609-94-7394-00000 to 060994842500000 and the street address changed from 101 to 105 E. College St. following the subdivision. |||WHY FLAGGED: The 2023 assessment establishes that the property conveyed for $0 was valued at $1,714,000 at first assessment, confirming the scale of the potential below-market transfer. The $258,500 decrease in the 2026 reappraisal, against a backdrop of general appreciation, warrants review of whether a formal appeal was filed. |||QUESTIONS THAT ARISE: Was a formal appeal of the 2026 assessed value filed for parcel 060994842500000? If so, by whom, on what grounds, and what was the outcome? What accounts for the assessed value decrease in a general appreciation environment?'
+},
+{
+  year: 2023, date: '03/31/2023',
+  prop: 'PROP-003', addr: '21 Florida Ave',
+  type: 'deed', subtype: 'missing',
+  entity: 'newday', flagged: true,
+  headline: '⚠ MISSING DEED — Daltons (presumed) → New Day Holdings LLC (presumed)',
+  sub: 'BK 6307 PG 1333 · NOT YET PULLED · $385,000 · Referenced in BK 6309 PG 810',
+  price: '$385,000', priceClass: 'low',
+  details: {
+    'Deed Ref': 'BK 6307 PG 1333', 'Status': 'NOT YET PULLED — Unconfirmed',
+    'Presumed Transfer Date': '03/31/2023',
+    'Presumed Grantor': 'Jean Crawford Dalton &amp; Terry Dennis Dalton',
+    'Presumed Grantee': 'New Day Holdings LLC',
+    'Price': '$385,000 (No — Not Qualified) — from assessment history',
+    'Source': 'Assessment transfer history and referenced as prior deed in BK 6309 PG 810 (confirmed deed)',
+    'Note': 'Deed must be pulled to confirm parties, price, attorney, notary'
+  },
+  flagNote: 'FLAG: Unconfirmed instrument — deed not yet independently reviewed / rapid sequential transfer|||SOURCE: Assessment transfer history; referenced as prior deed in BK 6309 PG 810|||OBSERVED: Assessment records and the prior deed reference in BK 6309 PG 810 indicate an instrument at BK 6307 PG 1333 that may reflect a transfer of 21 Florida Ave from Jean and Terry Dalton to New Day Holdings LLC for approximately $385,000 in March 2023. This instrument has not been independently reviewed. If the transfer occurred as reflected in the assessment record, New Day Holdings LLC would have held the property for approximately 10 days before conveying it to Amanda Warden for $625,000 (BK 6309 PG 810, April 10, 2023), a price differential of approximately $240,000.|||WHY FLAGGED: The apparent 10-day interval between acquisition and resale with a substantial price differential warrants review of whether the transactions were arm\'s-length and independently priced. Both transactions appear to have involved Barnwell and Long PLLC.|||QUESTIONS THAT ARISE: Does BK 6307 PG 1333 confirm the Dalton-to-NDH transfer? What was the consideration? Who represented the Daltons? What accounts for the approximately $240,000 price differential over approximately 10 days? What is the relationship, if any, between New Day Holdings LLC and Amanda Warden? ACTION: Pull BK 6307 PG 1333 to confirm all details.'
+},
+{
+  year: 2023, date: '04/10/2023', recorded: 'rec. 04/10/2023 12:21 PM',
+  prop: 'PROP-003', addr: '21 Florida Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'New Day Holdings LLC (Emily O. Dimitris) → Amanda Warden',
+  sub: 'BK 6309 PG 810 · WDT · Barnwell (atty) / Blake Long (notary = atty) · $625,000 · ~10 Days After Acquisition',
+  price: '$625,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6309 PG 810', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '04/10/2023', 'Recorded': '04/10/2023 12:21 PM',
+    'Price': '$625,000 (No — Not Qualified)', 'Excise Tax': '$1,250.00', 'Fee': '$1,276.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC, 2000 Hendersonville Rd',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES (Barnwell atty / Long notary, same firm) ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 6307 PG 1333 (presumed Dalton→NDH)',
+    'Lots': 'Tract B — Plat Bk 172 Pg 180',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Current Value': '$560,300'
+  },
+  flagNote: 'FLAG: Significant price differential between sequential transfers / possible non-arm\'s-length pricing |||SOURCE: Buncombe County deed record BK 6309 PG 810, rec. 04/10/2023; assessment history referencing BK 6307 PG 1333 (not yet independently reviewed) |||OBSERVED: Deed records show 21 Florida Ave transferred from New Day Holdings LLC to Amanda Warden for stated consideration of $625,000 on 04/10/2023. Assessment records indicate New Day Holdings LLC may have acquired the same property for approximately $385,000 approximately 10 days earlier (BK 6307 PG 1333). Barnwell and Long PLLC handled the transaction with Stephen Barnwell as attorney and Blake Long as notary. No title examination was performed. |||WHY FLAGGED: A price differential of approximately $240,000 over approximately 10 days with no documented improvements warrants review of whether the transaction was priced at fair market value and whether it reflects an arm\'s-length arrangement between unrelated parties. |||QUESTIONS THAT ARISE: What is the relationship, if any, between New Day Holdings LLC and Amanda Warden? Were both transactions priced at independently determined fair market value? Was any value added during the 10-day period? Were the source of Warden\'s funds independently verified? ACTION: Pull BK 6307 PG 1333 to confirm the prior acquisition details.'
+},
+{
+  year: 2023, date: '06/27/2023',
+  prop: 'PROP-007', addr: '19 Florida Ave',
+  type: 'permit', subtype: 'co',
+  entity: 'newday',
+  headline: 'Accessory Structure Certificate of Completion — 19 Florida Ave',
+  sub: 'Second structure on New Day Holdings LLC\'s longest-held property',
+  price: '', priceClass: '',
+  details: { 'Property': '19 Florida Ave (PROP-007)', 'Event': 'Accessory Structure Certificate of Completion', 'Date': '06/27/2023', 'Owner at Time': 'New Day Holdings LLC (since 04/2017)', 'Note': 'Main structure CO issued 11/01/2022' }
+},
+{
+  year: 2023, date: '07/31/2023', recorded: 'rec. 09/26/2023 11:12 AM',
+  prop: 'PROP-004', addr: '3 Dixon Dr',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'clean',
+  headline: 'Gene S. &amp; Barbara S. Carnell → Carnell Living Trust (Internal Transfer)',
+  sub: 'BK 6353 PG 37 · WDT · Hartsell &amp; Williams PA · Not Network-Related',
+  price: '$0', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6353 PG 37', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '07/31/2023', 'Recorded': '09/26/2023 11:12 AM',
+    'Price': '$0 (No — Not Qualified)', 'Excise Tax': '$0', 'Fee': '$26.00',
+    'Grantor': 'Gene S. Carnell &amp; wife Barbara S. Carnell',
+    'Grantee': 'Gene S. &amp; Barbara S. Carnell, Co-Trustees, Carnell Living Trust dated 04/04/2023',
+    'Attorney': 'David C. Williams, Esq. / Hartsell &amp; Williams PA (NO TITLE OPINION RENDERED)',
+    'Notary': 'Linda J. Haynes — McDowell County',
+    'Atty = Notary': 'NO',
+    'Commission Exp': '10/05/2023 (Valid at signing 07/31/2023)',
+    'Prior Deed': 'BK 1977 PG 18',
+    'Lots': 'Ridgecrest Block 11 Lot PT 1 — Plat Bk 18 Pg 17',
+    'Primary Res': 'Includes primary residence',
+    'Note': 'Signed July 31, 2023; recorded Sept 26, 2023 (delayed recording). Clean estate planning transaction unrelated to network.'
+  }
+},
+{
+  year: 2023, date: '08/02/2023', recorded: 'rec. 08/04/2023 12:31 PM',
+  prop: 'PROP-012', addr: '27 Kitazuma Rd',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'RS Construction Group LLC → New Day Holdings LLC',
+  sub: 'BK 6340 PG 780 · WDT · Blake Long (Atty = Notary) · $220,000 · 9-Month Flip at +$100K',
+  price: '$220,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6340 PG 780', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '08/02/2023', 'Recorded': '08/04/2023 12:31 PM',
+    'Price': '$220,000 (No — Not Qualified)', 'Excise Tax': '$440.00', 'Fee': '$466.00',
+    'Grantor': 'RS Construction Group LLC',
+    'Signed By': 'Richelle Sharick (a/k/a Richelle Schmidt — married name; same person), Member-Manager of RS Construction Group LLC',
+    'RS Construction SOS ID': '1976370 (NC)',
+    'RS Construction Formed': '04/23/2020',
+    'RS Construction Reg. Agent': 'Richelle Sharick / Schmidt',
+    'RS Construction Personal Connection': 'Richelle Sharick/Schmidt is a personal employee of the Dimitris family [investigator knowledge — confirm before filing]',
+    'RS Construction Address': '34 Goldmont St, Black Mountain NC 28711 ⚠ — same street address as The Management Group LLC registered agent office',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': 'PO Box 9568, Asheville NC 28815',
+    'Attorney': 'Barnwell &amp; Long PLLC',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 6272 PG 1308 (Danielle DeMarino → RS Construction, $120,000, Nov 2022)',
+    'Lots': 'Tract A — Plat Bk 225 Pg 72',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Markup': '$100,000 in ~9 months over DeMarino purchase price'
+  },
+  flagNote: 'FLAG: Possible non-arm\'s-length transfer / construction timeline anomaly / shared legal representation / shared address indicator |||SOURCE: Buncombe County deed record BK 6340 PG 780, rec. 08/04/2023; BK 6272 PG 1308 (prior acquisition); NC SOS Articles of Organization for RS Construction Group LLC (SOS ID 1976370, filed 04/23/2020) |||OBSERVED: Deed records show 27 Kitazuma Rd transferred from RS Construction Group LLC to New Day Holdings LLC for stated consideration of $220,000 on 08/02/2023. The creekside studio (6,272 sq ft, CUST+ quality, CR zoning) bore a CO issued 08/26/2022 — approximately 10 weeks before RS Construction acquired the property from DeMarino (BK 6272 PG 1308, 11/02/2022) — indicating the building was complete before RS Construction held title. Blake Long (Barnwell and Long PLLC) served as attorney and notary. New Day Holdings LLC transferred this property to the Wades for $1,525,000 approximately 8 weeks later (BK 6357 PG 1526). NC SOS records show RS Construction Group LLC (SOS ID 1976370) was formed 04/23/2020 with Richelle Sharick as Member-Manager and registered agent, with principal office at 34 Goldmont St, Black Mountain NC 28711 — the same street address listed as the registered agent office for The Management Group LLC (SOS ID 1706966) in its 2020 and subsequent annual reports. |||WHY FLAGGED: RS Construction\'s acquisition of an already-completed building followed by rapid resale to New Day Holdings LLC using the same law firm warrants review of whether these entities operated independently and whether pricing reflected arm\'s-length market conditions. The shared principal address between RS Construction Group LLC and The Management Group LLC (both at 34 Goldmont St, Black Mountain) is a potential common-control indicator between entities that appear as independent parties in this transaction chain. |||QUESTIONS THAT ARISE: Was RS Construction the contractor for the building completed before its acquisition? What is the relationship between Richelle Sharick and the principals of The Management Group LLC or New Day Holdings LLC? What is the nature of the shared address at 34 Goldmont St? Were all three transfers in this chain priced at independently determined fair market value?'
+},
+{
+  year: 2023, date: '08/26/2022',
+  prop: 'PROP-012', addr: '27 Kitazuma Rd',
+  type: 'permit', subtype: 'co',
+  entity: 'other',
+  headline: 'Residential New Construction CO — 27 Kitazuma Rd',
+  sub: 'Custom-quality 7BR/4.5BA conference center/resort structure · 6,272 sq ft',
+  price: '', priceClass: '',
+  details: { 'Property': '27 Kitazuma Rd (PROP-012)', 'Event': 'Residential New Construction CO Issued — "Creekside Studio"', 'Date': '08/26/2022', 'Owner at Time': 'Danielle DeMarino ⚠ — RS Construction did not purchase until 11/02/2022, nearly 10 weeks AFTER this CO', 'Building': '6,272 sq ft main + 2,496 fin. bsmnt + 624 sq ft porch — CUST+ quality', 'Zoning': 'CR — Conference Center/Resort', 'Timeline Note': 'CO issued while DeMarino still held title. RS Construction (likely the contractor) appears to have built the creekside studio on DeMarino\'s property, then acquired it. Warrants checking whether a building permit was pulled in DeMarino\'s name or RS Construction\'s name.', 'Assessment Impact': '2024 GPR: $1,011,100' }
+},
+{
+  year: 2023, date: '10/02/2023', recorded: 'rec. 10/13/2023 2:33 PM',
+  prop: 'PROP-012', addr: '27 Kitazuma Rd',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'other', flagged: true,
+  headline: 'New Day Holdings LLC (Emily O. Dimitris) → Eugene H.P. &amp; Portia M. Wade',
+  sub: 'BK 6357 PG 1526 · WDT · $1,525,000 · Plat Fields Blank · 8 Weeks After $220K Purchase',
+  price: '$1,525,000', priceClass: 'high',
+  details: {
+    'Deed Ref': 'BK 6357 PG 1526', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '10/02/2023', 'Recorded': '10/13/2023 2:33 PM',
+    'Price': '$1,525,000 (No — Not Qualified)', 'Excise Tax': '$3,050.00', 'Fee': '$3,076.00',
+    'Grantor': 'New Day Holdings LLC',
+    'Signed By': 'Emily O. Dimitris, Member Manager',
+    'Grantee': 'Eugene H.P. Wade &amp; Portia M. Wade',
+    'Grantee Address': '27 Kitazuma Road, Black Mountain NC 28711',
+    'Attorney': 'Stephen Barnwell / Barnwell &amp; Long PLLC, 2000 Hendersonville Road',
+    'Notary': 'Tamara R. Wywiałowski',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Henderson',
+    'Commission Exp': '10/21/2027 (Valid)',
+    'Prior Deed': 'BK 6307 PG 1333 (listed on deed)',
+    'Plat Ref': 'BLANK — plat reference fields left blank on deed ⚠',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Markup Over NDH Cost': '+$1,305,000 in ~8 weeks',
+    'Total Chain Markup': '+$1,405,000 from DeMarino original purchase ($120K → $1,525K)',
+    'Current Value': '$1,408,300'
+  },
+  flagNote: 'FLAG: Significant price differential between sequential transfers / incomplete instrument |||SOURCE: Buncombe County deed records BK 6340 PG 780 (NDH acquisition, $220,000) and BK 6357 PG 1526, rec. 10/13/2023 (sale to Wades, $1,525,000) |||OBSERVED: Deed records show 27 Kitazuma Rd (the creekside studio — 6,272 sq ft, CUST+ quality, CR zoning, completed before NDH\'s acquisition) transferred from New Day Holdings LLC to Eugene H.P. and Portia M. Wade for stated consideration of $1,525,000 on 10/02/2023. New Day Holdings LLC had acquired the same completed property for $220,000 approximately 8 weeks earlier (BK 6340 PG 780). No improvements were documented during the 8-week holding period. Plat reference fields on the deed were left blank. No title examination was performed. Total price differential across the three-deed chain (DeMarino $120,000 to Wades $1,525,000): $1,405,000. |||WHY FLAGGED: A price differential of $1,305,000 over approximately 8 weeks with no documented improvements and no title examination warrants review of fair market valuation and whether the transaction reflects an arm\'s-length arrangement. The blank plat reference fields are a procedural anomaly on a high-value instrument. |||QUESTIONS THAT ARISE: What was the independently appraised or assessed value at time of both transfers? What is the relationship, if any, between New Day Holdings LLC and the Wades? Were the Wades independently represented? Were the source of funds for the $1,525,000 purchase independently verified?'
+},
+
+/* ══════════════════════════════════════════
+   2024
+══════════════════════════════════════════ */
+{
+  year: 2024, date: '(no date)', recorded: '2024',
+  prop: 'PROP-004 / PROP-007 / PROP-012', addr: 'Multiple',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'other',
+  headline: 'General Parcel Reviews — Three Properties (2024)',
+  sub: '3 Dixon Dr · 19 Florida Ave · 27 Kitazuma Rd',
+  price: '', priceClass: '',
+  details: {
+    '3 Dixon Dr (PROP-004)': '$311,600 (land $25,500 + bldg $286,100) — +$98,000',
+    '19 Florida Ave (PROP-007)': '$451,400 (land $29,600 + bldg $421,800) — +$421,800 [CO 11/01/2022, Accessory COC 06/27/2023]',
+    '27 Kitazuma Rd (PROP-012)': '$1,011,100 (land $61,700 + bldg $949,400) — new construction [CO 08/26/2022]'
+  }
+},
+{
+  year: 2024, date: '12/17/2024 4:53–4:54 PM', recorded: 'rec. 12/17/2024 — 3 instruments in 20 seconds',
+  prop: 'PROP-002/003/019', addr: '13 FL Ave · 21 FL Ave · 35 FL Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'fire', flagged: true,
+  headline: 'State Employees\' Credit Union Satisfies Three Warden Deeds of Trust — 13 Days After Fire Holdings Transfer',
+  sub: 'BK 6456 PG 1627–1629 · SECU · All Amanda Warden · Batch Filed · DoTs BK 6142/1369 · BK 6220/41 · BK 6218/928',
+  price: '', priceClass: '',
+  details: {
+    'Satisfaction 1': 'BK 6456 PG 1627 — rec. 4:53:47 PM · Satisfies DoT: BK 6142 PG 1369 · Corresponds to 13 FL Ave purchase (deed BK 6142 PG 1365, Warden paid $485,000)',
+    'Satisfaction 2': 'BK 6456 PG 1628 — rec. 4:54:06 PM · Satisfies DoT: BK 6220 PG 41 · Book near 35 FL Ave deed (BK 6218 PG 925)',
+    'Satisfaction 3': 'BK 6456 PG 1629 — rec. 4:54:07 PM · Satisfies DoT: BK 6218 PG 928 · Corresponds to 35 FL Ave purchase (deed BK 6218 PG 925, Warden paid $625,000)',
+    'Lender': 'State Employees\' Credit Union (SECU) — NC state credit union, Raleigh',
+    'Signed By': 'Jeffrey G. Mercer — VP Real Estate Collateral Management, SECU',
+    'Notary': 'Shannon Stewart — Wake County NC, exp. 05/26/2027, Commission #202215100193',
+    'Submission': 'Submitted electronically by SECU — batch filing, all three within 20 seconds',
+    'Date of Satisfaction': '12/17/2024 — all three same date',
+    'Days After Fire Holdings Transfer': '13 days after BK 6453 PG 1147 (rec. 12/04/2024) ⚠',
+    'Warden Title at Payoff': 'Warden had ALREADY conveyed these properties to Fire Holdings LLC on 12/04/2024 ⚠',
+    'Who Paid': 'Unknown from public record alone — but Fire Holdings LLC is the logical payor as the new title holder ⚠',
+    'ACTION': 'The payor of these loans is the hidden consideration for the Fire Holdings transfer. SECU loan payoff records are not public, but the source of funds would appear in Warden\'s and Fire Holdings\' financial records. This is a key question for any subpoena or regulatory inquiry.'
+  },
+  flagNote: 'FLAG: Possible undisclosed consideration — post-transfer loan satisfaction source requires tracing |||SOURCE: Buncombe County satisfaction instruments BK 6456 PG 1627, 1628, 1629, rec. 12/17/2024; original deeds of trust BK 6142 PG 1369, BK 6220 PG 41, BK 6218 PG 928; Fire Holdings transfer BK 6453 PG 1147, rec. 12/04/2024 |||OBSERVED: Three satisfaction of security instruments were recorded by State Employees\' Credit Union on 12/17/2024, releasing deeds of trust naming Amanda Warden as original grantor (BK 6142 PG 1369, BK 6220 PG 41, BK 6218 PG 928). All three were submitted electronically by SECU within 20 seconds and signed by Jeffrey G. Mercer, VP Real Estate Collateral Management. The satisfactions were recorded 13 days after the secured properties were conveyed by Warden to Fire Holdings LLC (BK 6453 PG 1147, rec. 12/04/2024). The public satisfaction instruments do not identify the source of payoff funds. |||WHY FLAGGED: The payoff of mortgages securing properties already conveyed by the borrower raises questions about the source of the payoff funds. If those funds were provided by a party other than Warden — including any entity affiliated with the broader transaction network — those funds may represent consideration for the prior transfer not disclosed on the deed instrument and not reflected in excise tax. |||QUESTIONS THAT ARISE: Who provided the funds to pay off these three SECU mortgages? Were the payoff funds provided by Fire Holdings LLC, any Dimitris-affiliated entity, or any related party? What were the outstanding balances at time of payoff? If a third party funded these payoffs, was that consideration disclosed and was excise tax paid? SECU loan records are not public; this question may require subpoena or regulatory inquiry to answer.'
+},
+
+{
+  year: 2024, date: '03/14/2024', recorded: 'rec. 03/14/2024 12:51 PM',
+  prop: 'PROP-009', addr: '22 Kitazuma Rd',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'Richard H. Smith &amp; Stephen DuBay → New Day Holdings LLC',
+  sub: 'BK 6391 PG 1658 · WDT · Barnwell &amp; Long · $430,000 · Primary/Non-Primary Checkbox Incomplete',
+  price: '$430,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6391 PG 1658', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '03/14/2024', 'Recorded': '03/14/2024 12:51 PM',
+    'Price': '$430,000 (No — Not Qualified)', 'Excise Tax': '$860.00', 'Fee': '$886.00',
+    'Grantor': 'Richard H. Smith &amp; Stephen DuBay, married to each other',
+    'Grantee': 'New Day Holdings LLC',
+    'Grantee Address': 'PO Box 9568, Asheville NC 28815',
+    'Attorney': 'Barnwell &amp; Long PLLC, PO Box 430, Skyland NC 28776',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Prior Deed': 'BK 4979 PG 1160',
+    'Lots': 'Western portion Lot 2 &amp; SW portion Lot 1, Block 11 (Southern Baptist Convention plat) — 0.14 ac',
+    'Plat': 'Plat Bk 18 Pg 17',
+    'Primary Res': 'Primary/non-primary checkbox NOT COMPLETED ⚠',
+    'Title Exam': 'None',
+    'Current Value': '$462,300 — still held by New Day Holdings LLC'
+  },
+  flagNote: 'FLAG: Incomplete instrument / shared address indicator|||SOURCE: Buncombe County deed record BK 6391 PG 1658, rec. 03/14/2024|||OBSERVED: Deed records show 22 Kitazuma Rd transferred from Richard H. Smith and Stephen DuBay to New Day Holdings LLC for stated consideration of $430,000 on 03/14/2024. The primary/non-primary residence checkbox on the instrument was not completed. The grantee address is PO Box 9568, Asheville NC 28815 — the same address used by New Day Holdings LLC and Dunsmore LLC (a Delaware LLC) throughout this portfolio.|||WHY FLAGGED: The incomplete primary/non-primary residence checkbox is a procedural anomaly on a recorded instrument.|||QUESTIONS THAT ARISE: Was this property the grantors\' primary residence at the time of transfer? Was the transaction conducted at independently verified fair market value?'
+},
+{
+  year: 2024, date: '03/2024', recorded: 'rec. 03/15/2024 3:17 PM',
+  prop: 'PROP-016,PROP-017', addr: '10 Cottage View Dr &amp; 99999 E College St (Lots 2 &amp; 3)',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'The Management Group LLC (Emily O. Dimitris) → Amanda Warden — 2 Lots',
+  sub: 'BK 6392 PG 725 · WDT · $480,000 combined · Blake Long (Atty = Notary) · From $0 Church Donation',
+  price: '$480,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6392 PG 725', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': 'March 2024', 'Recorded': '03/15/2024 3:17 PM',
+    'Price': '$480,000 combined (No — Not Qualified)', 'Excise Tax': '$960.00', 'Fee': '$986.00',
+    'Grantor': 'The Management Group LLC (NC)',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Grantee Address': '36 Falcon Ridge Road, Black Mountain NC 28711',
+    'Attorney': 'Blake Long / Barnwell &amp; Long PLLC, 2000 Hendersonville Rd Ste A',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Buncombe',
+    'Commission Exp': '06/04/2024 (Valid)',
+    'Lots Conveyed': 'Lot 2 (10 Cottage View Dr, parcel 0609-94-7242) + Lot 3 (99999 E College St, parcel 0609-94-7169)',
+    'Prior Deed': 'BK 6223 PG 1116 (the $0 church donation)',
+    'Plat': 'Plat Bk 229 Pg 73',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Current Value': '$120,100 + $118,400 = $238,500 combined (land only, no buildings)'
+  },
+  flagNote: 'FLAG: Possible private benefit derived from charitable asset / possible related-party transaction |||SOURCE: Buncombe County deed record BK 6392 PG 725, rec. 03/15/2024; BK 6223 PG 1116 (original nonprofit transfer); BK 6591 PG 635 (return transfer, May 2026) |||OBSERVED: Deed records show 10 Cottage View Dr and 99999 E. College St. (Lots 2 and 3 of the E. College St. subdivision) transferred from The Management Group LLC to Amanda Warden for combined stated consideration of $480,000 on approximately 03/14/2024. These lots were carved from the parcel received from Carolina Ministries of the Church of God for $0 in May 2022 (BK 6223 PG 1116). Combined with the prior Lot 4 sale, total stated proceeds from lot sales to Warden reach $730,000. The attorney and notary are the same individual (Blake Long, Barnwell and Long PLLC). No title examination was performed. These lots were subsequently returned to New Day Holdings LLC for $0 in May 2026 (BK 6591 PG 635). |||WHY FLAGGED: The sale of lots generating $730,000 in stated proceeds — derived from a property received from a nonprofit for $0 — warrants review of whether proceeds were applied in a manner consistent with the original charitable purpose of the asset and whether these were arm\'s-length transactions. |||QUESTIONS THAT ARISE: What is the relationship, if any, between The Management Group LLC and Amanda Warden? Were these lots priced at independently determined fair market value? Were the proceeds tracked or applied toward charitable, educational, or public benefit purposes? What consideration, if any, was provided to Warden in connection with the subsequent $0 return transfer?'
+},
+{
+  year: 2024, date: '07/10/2024', recorded: 'rec. 07/11/2024 1:05 PM',
+  prop: 'PROP-015L1', addr: 'E. College St. — Lot 1 (Parcel 8312)',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'The Management Group LLC (Emily O. Dimitris) → Amanda Warden — Lot 1',
+  sub: 'BK 6422 PG 1358 · WDT · $350,000 · Blake Long (Atty = Notary) · 4th Lot from Church Donation',
+  price: '$350,000', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6422 PG 1358', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '07/10/2024', 'Recorded': '07/11/2024 1:05 PM',
+    'Price': '$350,000 — computed from excise ($700 × 500)', 'Excise Tax': '$700.00', 'Fee': '$726.00',
+    'Grantor': 'The Management Group LLC',
+    'Signed By': 'Emily O. Dimitris, Member-Manager',
+    'Grantee': 'Amanda Warden',
+    'Grantee Address': '36 Falcon Ridge Road, Black Mountain NC 28711',
+    'Attorney': 'Barnwell &amp; Long PLLC, 2000 Hendersonville Rd Ste A',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Henderson',
+    'Commission Exp': '06/18/2029 (Valid)',
+    'Prior Deed': 'BK 6223 PG 1116',
+    'Lots': 'Lot 1 (parcel 0609-94-8312.00000) — Plat Bk 229 Pg 73',
+    'Primary Res': 'Not included',
+    'Title Exam': 'None',
+    'Note': 'Lot 1 carved from BK 6223 PG 1116 church donation parcel. Grantee address: Warden\'s 36 Falcon Ridge Rd.'
+  },
+  flagNote: 'FLAG: Possible private benefit derived from charitable asset / nominal-consideration return transfer documented |||SOURCE: Buncombe County deed record BK 6422 PG 1358, rec. 07/11/2024; BK 6223 PG 1116 (original nonprofit transfer); BK 6582 PG 1191 (return transfer, April 2026) |||OBSERVED: Deed records show Lot 1 of the E. College St. subdivision transferred from The Management Group LLC to Amanda Warden for stated consideration of $350,000 on 07/10/2024. This lot was carved from the parcel received from Carolina Ministries of the Church of God for $0 in May 2022. Combined with prior lot sales, total stated consideration received from lot sales to Warden reaches $1,080,000, all derived from a $0 charitable transfer. The attorney and notary are the same individual (Blake Long, Barnwell and Long PLLC). Ten months later, this lot was returned to The Management Group LLC for $0 (BK 6582 PG 1191, April 2026). |||WHY FLAGGED: This is the final lot sale completing the $1,080,000 monetization of a $0 charitable transfer. The subsequent $0 return of the lot within 10 months raises questions about the nature of the full economic arrangement, including whether the lot sales represented genuine arm\'s-length transactions or a structured financial arrangement with separate compensation mechanisms. |||QUESTIONS THAT ARISE: Was this lot priced at independently determined fair market value? What consideration, if any, was provided to Warden in connection with the return transfer (BK 6582 PG 1191)? Were any loans or obligations associated with this lot discharged in connection with the return?'
+},
+{
+  year: 2024, date: '12/03/2024', recorded: 'rec. 12/04/2024 10:59 AM',
+  prop: 'PROP-002/003/013/019', addr: '13 FL Ave · 21 FL Ave · 28 Kitazuma · 35 FL Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'fire', flagged: true,
+  headline: 'Amanda Warden → Fire Holdings LLC (Warden\'s Own LLC) — 4 Properties Moved Under LLC Umbrella',
+  sub: 'BK 6453 PG 1147 · NWD · $0 · Blake Long (Atty = Notary, Henderson) · Personal Holdings → LLC Structure',
+  price: '$0', priceClass: 'zero',
+  details: {
+    'Deed Ref': 'BK 6453 PG 1147', 'Instrument': 'NWD — Non-Warranty Deed',
+    'Transfer Date': '12/03/2024', 'Recorded': '12/04/2024 10:59 AM',
+    'Price': '$0 (No — Not Qualified)', 'Excise Tax': '$0', 'Fee': '$26.00',
+    'Grantor': 'Amanda Warden (Individual)',
+    'Grantee': 'Fire Holdings LLC (NC) — Amanda Warden, Owner',
+    'Nature of Transfer': 'Warden moving personally-held properties into her own LLC — standard asset protection / liability structuring move. $0 consideration is normal for this type of self-transfer.',
+    'Attorney': 'Barnwell &amp; Long PLLC, 2000 Hendersonville Rd Ste A',
+    'Notary': 'Blake Long',
+    'Atty = Notary': 'YES ⚠',
+    'Notary County': 'Henderson',
+    'Commission Exp': '06/18/2029 (Valid)',
+    'Tract 1': '13 Florida Ave (Lot B) — prior deed BK 6142 PG 1365 (Warden paid $485,000)',
+    'Tract 2': '35 Florida Ave (Lots 433 &amp; 434) — prior deed BK 6218 PG 925 (Warden paid $625,000)',
+    'Tract 3': '21 Florida Ave (Tract B) — prior deed BK 6309 PG 810 (Warden paid $625,000)',
+    'Tract 4': '28 Kitazuma Rd (Lot D) — prior deed BK 6013 PG 1379 (Warden paid $425,000)',
+    'Total Warden Paid (to NDH)': '$485,000 + $625,000 + $625,000 + $425,000 = $2,160,000',
+    'Instrument Type': 'Non-Warranty — grantor gives no title warranties (normal for self-transfers)',
+    'Loan Status': 'Three SECU deeds of trust (BK 6142/1369, BK 6220/41, BK 6218/928) satisfied 12/17/2024 — 13 days after this recording. Warden had already conveyed title. Payoff source unknown from public record but strongly suggests Fire Holdings or Dimitris entity as payor = hidden consideration ⚠',
+    'Current Portfolio Value': '$522,400 + $634,600 + $560,300 + $544,100 = $2,261,400'
+  },
+  flagNote: 'FLAG: Possible undisclosed consideration — post-transfer loan satisfaction by unknown party / self-transfer with related loan activity|||SOURCE: Buncombe County deed record BK 6453 PG 1147, rec. 12/04/2024; SECU satisfaction instruments BK 6456 PG 1627, 1628, 1629, rec. 12/17/2024|||OBSERVED: Deed records show four properties (13 Florida Ave, 21 Florida Ave, 28 Kitazuma Rd, 35 Florida Ave) transferred from Amanda Warden to Fire Holdings LLC for stated consideration of $0 via non-warranty deed on 12/03/2024. Public records indicate Amanda Warden is the owner of Fire Holdings LLC. The properties were acquired by Warden from New Day Holdings LLC for combined stated consideration of $2,160,000. Thirteen days after this transfer, three SECU deeds of trust naming Amanda Warden as grantor (BK 6142 PG 1369, BK 6220 PG 41, BK 6218 PG 928) were satisfied simultaneously in a batch filing (BK 6456 PG 1627/1628/1629). Warden had already conveyed title to these properties at the time of the loan satisfactions.|||WHY FLAGGED: A self-transfer from an individual to her wholly owned LLC for $0 is consistent with routine asset protection planning. However, the satisfaction of SECU mortgages 13 days after the transfer — when Warden no longer held title — raises questions about the source of those payoff funds. If a third party funded the payoffs, those funds may constitute consideration for the transfer not reflected on the deed instrument and not subject to excise tax as recorded.|||QUESTIONS THAT ARISE: Who provided the funds to satisfy the three SECU deeds of trust (BK 6456 PG 1627/1628/1629) recorded 12/17/2024? If a party other than Warden funded those payoffs, does that funding constitute consideration for this transfer under NC law? Was excise tax owed on any such consideration? What triggered the formation of Fire Holdings LLC and this transfer at this specific time?'
+},
+
+/* ══════════════════════════════════════════
+   2025
+══════════════════════════════════════════ */
+{
+  year: 2025, date: '02/21/2025', recorded: 'rec. 03/03/2025 3:49 PM',
+  prop: 'PROP-011', addr: '25 Dunsmore Ave',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'dunsmore', flagged: true,
+  headline: 'Greystone Properties Inc. → Dunsmore LLC (Delaware)',
+  sub: 'BK 6473 PG 652 · WDT · $1,750,000 · Holmes &amp; Holmes / Barnwell &amp; Long submits · Same PO Box 9568 · $772,500 Over Assessment',
+  price: '$1,750,000', priceClass: 'high',
+  details: {
+    'Deed Ref': 'BK 6473 PG 652', 'Instrument': 'WDT — General Warranty',
+    'Transfer Date': '02/21/2025', 'Notarized': '02/25/2025', 'Recorded': '03/03/2025 3:49 PM',
+    'Price': '$1,750,000 (No — Not Qualified)', 'Excise Tax': '$3,500.00', 'Fee': '$3,526.00',
+    'Grantor': 'Greystone Properties Inc. (NC Corporation)',
+    'Signed By': 'Dennie R. Martin, President of Greystone Properties Inc.',
+    'Grantee': 'Dunsmore LLC (Delaware LLC) ⚠',
+    'Grantee Address': 'PO Box 9568, Asheville NC 28815 — SAME AS NEW DAY HOLDINGS ⚠',
+    'Attorney': 'D. Michael Holmes / Holmes &amp; Holmes, Attorneys at Law, 167 Locust St, PO Box 615, Spruce Pine NC 28777',
+    'Notary': 'Katrina Marie Fox — Yancey County',
+    'Atty = Notary': 'NO',
+    'Notary County': 'Yancey',
+    'Commission Exp': '11/22/2027 (Valid)',
+    'Submitted By': 'Barnwell &amp; Long PLLC (electronically) ⚠',
+    'Lots': '2 Tracts — Tract 1: 3.74 ac; Tract 2: 0.38 ac',
+    'Also Covers': 'Parcel 062936097300000 (untracked second parcel)',
+    'Plat': 'Plat Bk 247 Pg 175',
+    'Prior Deeds': 'BK 1444 PG 461 (Tract 1) · BK 4883 PG 808 (Tract 2)',
+    'Primary Res': 'Not initialed',
+    'Title Exam': 'None',
+    'Type': 'COMM VAC — Commercial Vacant Land, 4.12 ac total, SWDC neighborhood',
+    'Assessment at Time': '$253,900 (flat since 2017) → updated to $977,500 in 2026 reappraisal',
+    'Purchase vs Assessment Gap': '$1,750,000 paid vs $977,500 assessed = OVERPAID BY $772,500'
+  },
+  flagNote: 'FLAG: Significant price premium over assessed value / shared address with related entity / Delaware registration / not-qualified sale classification |||SOURCE: Buncombe County deed record BK 6473 PG 652, rec. 03/03/2025; Buncombe County assessment record parcel 062937129000000; field observation (2026) |||OBSERVED: Deed records show 25 Dunsmore Ave (4.12 acres, commercial vacant land, two parcels including 062936097300000) transferred from Greystone Properties Inc. to Dunsmore LLC — a Delaware LLC — for stated consideration of $1,750,000 on 02/21/2025. The county assessment was $253,900 at time of transfer and $977,500 following the 2026 reappraisal, which reflects post-acquisition commercial improvements observed in the field (land clearing, gravel lot, commercial tent structure). The county classified the transfer as not qualified, indicating it was not treated as a reliable arm\'s-length market transaction. The grantee address is PO Box 9568, Asheville NC 28815 — the same address used by New Day Holdings LLC throughout this portfolio. The deed was prepared by Holmes and Holmes (Spruce Pine) but submitted electronically by Barnwell and Long PLLC. No title examination was performed. |||WHY FLAGGED: The stated consideration of $1,750,000 for property classified as not qualified and assessed at $253,900 at time of transfer, combined with the shared PO Box with New Day Holdings LLC and the Delaware LLC registration that limits public beneficial ownership disclosure, warrants review of whether this was an arm\'s-length transaction and whether the purchase funds trace to nonprofit-associated or otherwise regulated sources. |||QUESTIONS THAT ARISE: Who are the beneficial owners of Dunsmore LLC? What is the relationship, if any, between Dunsmore LLC and New Day Holdings LLC or their respective principals? What was the source of the $1,750,000 in purchase funds? What is the relationship between Greystone Properties Inc. (Dennie R. Martin, President) and the grantee or its principals? Why did the county classify this transfer as not qualified? Has parcel 062936097300000 been separately assessed?'
+},
+{
+  year: 2025, date: '03/10/2025',
+  prop: 'PROP-009', addr: '22 Kitazuma Rd',
+  type: 'assess', subtype: 'parcel-review',
+  entity: 'newday',
+  headline: 'General Parcel Review — 22 Kitazuma Rd',
+  sub: '$291,500 → $326,400 (+$34,900)',
+  price: '$326,400', priceClass: '',
+  details: { 'Property': '22 Kitazuma Rd (PROP-009)', 'Reason': 'General Parcel Review', 'New Total': '$326,400', 'Prior Total': '$291,500', 'Change': '+$34,900', 'Owner': 'New Day Holdings LLC (since 03/14/2024)' }
+},
+
+/* ══════════════════════════════════════════
+   2026
+══════════════════════════════════════════ */
+{
+  year: 2026, date: '02/27/2026',
+  prop: 'MULTI', addr: 'All Residential Properties',
+  type: 'assess', subtype: 'reappraisal',
+  entity: 'other',
+  headline: 'RAPP Reappraisal — Portfolio-Wide Update (2026)',
+  sub: 'All residential properties reassessed. Significant increases across portfolio.',
+  price: '', priceClass: '',
+  details: {
+    '105 E College St / Main Bldg (PROP-015)': '$1,455,500 (-$258,500 from 2023 GPR of $1,714,000) — DECREASED ⚠',
+    '13 Florida Ave': '$522,400 (+$95,100)',
+    '15 Florida Ave': '$605,600 (+$125,800)',
+    '18 Dixon Dr': '$611,600 (-$4,600 — slight decrease)',
+    '19 Florida Ave': '$639,100 (+$187,700)',
+    '20 Florida Ave': '$742,800 (+$148,400)',
+    '21 Florida Ave': '$560,300 (+$43,100)',
+    '22 Kitazuma Rd': '$462,300 (+$135,900)',
+    '23 Florida Ave': '$417,500 (+$136,900)',
+    '27 Kitazuma Rd': '$1,408,300 (+$397,200)',
+    '28 Kitazuma Rd': '$544,100 (+$114,800)',
+    '30 Kitazuma Rd': '$544,300 (+$114,600)',
+    '3 Dixon Dr': '$455,500 (+$143,900) — ELD exemption, $227,750 taxable',
+    '35 Florida Ave': '$634,600 (+$39,400)',
+    '10 Cottage View Dr': '$120,100 (+$44,700)',
+    '99999 E College St': '$118,400 (+$48,500)',
+    '101 E College St (Lot 4)': '$119,500 (+$45,900)'
+  }
+},
+{
+  year: 2026, date: '03/09/2026',
+  prop: 'PROP-011', addr: '25 Dunsmore Ave',
+  type: 'assess', subtype: 'reappraisal',
+  entity: 'dunsmore', flagged: true,
+  headline: 'Commercial Reappraisal — 25 Dunsmore Ave (Dunsmore LLC)',
+  sub: '$253,900 → $977,500 (+$723,600) · Still $772,500 Below 2025 Purchase Price',
+  price: '$977,500', priceClass: '',
+  details: {
+    'Property': '25 Dunsmore Ave (PROP-011)', 'Reason': 'Commercial Reappraisal',
+    'Prior Value': '$253,900 (flat since 2017)', 'New Value': '$977,500',
+    'Change': '+$723,600 (284% increase)',
+    'Purchase Price (2025)': '$1,750,000',
+    'Gap vs Assessment': 'Purchase exceeds assessment by $772,500',
+    'Owner': 'Dunsmore LLC (DE) — PO Box 9568',
+    'Type': 'COMM VAC — 4.12 ac, land only, no building'
+  },
+  flagNote: 'FLAG: Post-acquisition commercial development — assessment may not yet reflect full capital investment|||SOURCE: Buncombe County commercial reappraisal, parcel 062937129000000, effective 03/09/2026; field observation|||OBSERVED: By the time of the 2026 reappraisal, the property at 25 Dunsmore Ave had been significantly developed for apparent commercial use, including land clearing, grading, installation of a large gravel surface lot, and erection of a commercial-grade tent structure. The assessed value increased from $253,900 to $977,500 (+$723,600), reflecting improvements. The 2026 assessed value remains $772,500 below the 2025 stated purchase price of $1,750,000. The second parcel covered by the deed (062936097300000) has not been separately assessed in available records.|||WHY FLAGGED: The significant capital investment in the property — visible from field observation — may not yet be fully reflected in the county assessment. The gap between the purchase price and the assessed value, even post-improvement, may warrant further review of the intended use and whether the development activity is consistent with applicable permits and zoning.|||QUESTIONS THAT ARISE: Have all improvements been permitted through Buncombe County? What permits have been issued for this parcel since the 2025 acquisition? What is the intended commercial use? Has parcel 062936097300000 been separately assessed? Does the development activity reflect the stated intended use at time of purchase?'
+},
+{
+  year: 2024, date: '12/17/2024 4:53–4:54 PM', recorded: 'rec. 12/17/2024 — BK 6456 PG 1627/1628/1629',
+  prop: 'PROP-002/003/013/019', addr: '13 FL Ave · 35 FL Ave · Related properties',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'State Employees\' Credit Union — Three SECU Loan Satisfactions on Warden Properties',
+  sub: 'BK 6456 PG 1627/1628/1629 · All recorded within 73 seconds · 14 days after Fire Holdings transfer · SECU submits · Who funded the payoffs?',
+  price: '', priceClass: '',
+  details: {
+    'Satisfaction 1': 'BK 6456 PG 1627 — recorded 12/17/2024 4:53:47 PM',
+    'Underlying DOT 1': 'BK 6142 PG 1369 — 4 pages after NDH→Warden deed for 13 Florida Ave (BK 6142 PG 1365, $485,000)',
+    'Satisfaction 2': 'BK 6456 PG 1628 — recorded 12/17/2024 4:54:06 PM',
+    'Underlying DOT 2': 'BK 6220 PG 41 — recorded ~May 2022, likely secures a third Warden property (pull to confirm)',
+    'Satisfaction 3': 'BK 6456 PG 1629 — recorded 12/17/2024 4:54:07 PM',
+    'Underlying DOT 3': 'BK 6218 PG 928 — 3 pages after NDH→Warden deed for 35 Florida Ave (BK 6218 PG 925, $625,000)',
+    'Original Grantor (all)': 'Amanda Warden',
+    'Original Beneficiary (all)': 'State Employees\' Credit Union',
+    'Satisfaction Date (all)': '12/17/2024 — 14 days after Warden → Fire Holdings $0 transfer (12/03/2024)',
+    'Signed By': 'Jeffrey G Mercer, VP Real Estate Collateral Management, SECU',
+    'Notary': 'Shannon Stewart — Wake County NC, Commission exp. 05/26/2027 (#202215100193)',
+    'Submitted By': 'State Employees\' Credit Union (electronically) — not Barnwell &amp; Long',
+    'Time Span': 'All three filed within 73 seconds of each other',
+    'Key Question': 'Who funded the payoff of these three SECU loans? SECU received payment — the source is not shown on the satisfaction instruments. If a Dimitris entity paid, that is the real (undisclosed) consideration for the Fire Holdings transfer.',
+    'Action': 'Request loan payoff records from SECU under applicable law, or subpoena wire transfer / payment records showing who funded the 12/17/2024 payoffs. The payor is the key to the full money trail.'
+  },
+  flagNote: 'FLAG: Possible undisclosed consideration — post-transfer loan satisfaction source requires tracing |||SOURCE: Buncombe County satisfaction instruments BK 6456 PG 1627, 1628, 1629, rec. 12/17/2024; original deeds of trust BK 6142 PG 1369, BK 6220 PG 41, BK 6218 PG 928; Fire Holdings transfer BK 6453 PG 1147, rec. 12/04/2024 |||OBSERVED: Three satisfaction of security instruments were recorded by State Employees\' Credit Union on 12/17/2024, releasing deeds of trust at BK 6142 PG 1369, BK 6220 PG 41, and BK 6218 PG 928, all naming Amanda Warden as original grantor. All three were submitted electronically by SECU within 20 seconds and signed by Jeffrey G. Mercer, VP Real Estate Collateral Management, SECU. The satisfactions were recorded 14 days after the properties secured by these instruments were conveyed by Warden to Fire Holdings LLC (BK 6453 PG 1147, rec. 12/04/2024). The public satisfaction instruments do not identify the source of payoff funds. |||WHY FLAGGED: The payoff of mortgages securing properties already conveyed by the borrower raises questions about the source of those payoff funds. If a party other than Warden — including any entity affiliated with the broader transaction network — funded those payoffs, those funds may represent consideration for the prior transfer not disclosed on the deed instrument and not reflected in excise tax. |||QUESTIONS THAT ARISE: Who provided the funds to satisfy these three SECU mortgages? Were the payoff funds provided by Fire Holdings LLC, any Dimitris-affiliated entity, or any related party? What were the outstanding balances at time of payoff? If a third party funded these payoffs, was that consideration disclosed and was excise tax paid on the full consideration? SECU loan records are not public; this question may require subpoena or regulatory inquiry to answer.'
+},
+
+{
+  year: 2026, date: '03/14/2026', recorded: 'rec. 03/19/2026 10:41 AM',
+  prop: 'PROP-016,PROP-017,PROP-018', addr: 'E. College St. — Lots 2, 3 &amp; 4',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'warden', flagged: true,
+  headline: 'Amanda Warden — Instrument of Combination: Lots 2, 3 &amp; 4 Resurveyed Under New Plat',
+  sub: 'BK 6575 PG 1428 · Barnwell &amp; Long · Blake Long notary · Plat Book 255 Pg 123 · Recorded 3 weeks before return transfers begin',
+  price: '', priceClass: '',
+  details: {
+    'Deed Ref': 'BK 6575 PG 1428-1429', 'Instrument': 'Instrument of Combination — not a conveyance',
+    'Executed': 'March 14, 2026', 'Recorded': '03/19/2026 10:41:01 AM',
+    'Fee': '$26.00', 'Revenue Tax': '$0.00',
+    'Prepared By': 'Barnwell &amp; Long PLLC (prepared and return to)',
+    'Signed By': 'Amanda Warden, unmarried',
+    'Notary': 'Blake Long — Henderson County, commission exp. 06/18/2029',
+    'Atty = Notary': 'YES ⚠',
+    'Lots Affected': 'Lots 2 &amp; 3 (BK 6392 PG 725 — Plat Bk 229 Pg 73, parcels 0609-94-7242 and 0609-94-7169) + Lot 4 (BK 6293 PG 1297 — Plat Bk 229 Pg 73, parcel 0609-94-8230)',
+    'Purpose Stated': 'To amend property lines to adhere to newly recorded survey in Plat Book 255, Page 123',
+    'Result': 'Lots 2, 3 and 4 now described under Plat Book 255 Page 123 — superseding prior Plat Book 229 Page 73 descriptions',
+    'Ownership': 'Explicitly states: not a conveyance, does not change ownership interests',
+    'Prior Lot 1': 'Lot 1 NOT included — only Lots 2, 3 &amp; 4',
+    'Timing — SECU Payoffs': 'SECU loans satisfied 12/17/2024 — 87 days before this instrument',
+    'Timing — Return Deeds': 'BK 6582 (Lot 1 return) recorded 04/10/2026 — 22 days AFTER this instrument ⚠',
+    'Timing — BK 6591': 'BK 6591 (Lots 2/3/4 return to NDH) recorded 05/08/2026 — cites Plat Bk 255 Pg 123',
+    'Construction Note': 'Active construction with privacy screening observed on College St lots — timing consistent with pre-resurvey development activity',
+    'New Plat': 'Plat Book 255 Page 123 not previously in record — pull to confirm new lot configurations, sizes, and any structural changes'
+  },
+  flagNote: 'FLAG: Preparatory instrument — lot boundaries amended under new survey immediately prior to return transfers / possible pre-transfer improvement of property |||SOURCE: Buncombe County deed record BK 6575 PG 1428, rec. 03/19/2026; BK 6591 PG 635 (subsequent return deed citing this plat); field observation of active construction on College St lots |||OBSERVED: Amanda Warden executed an Instrument of Combination on 03/14/2026, recorded 03/19/2026, combining Lots 2, 3 and 4 under a newly recorded survey (Plat Book 255, Page 123), amending the property line descriptions of all three lots. The instrument was prepared by Barnwell and Long PLLC and notarized by Blake Long. The instrument explicitly states it is not a conveyance and does not alter ownership. The resurvey was recorded 22 days before the first return deed (BK 6582, April 10, 2026) and 50 days before the Lots 2/3/4 return deed (BK 6591, April 30, 2026), which cites Plat Book 255 Page 123. This instrument resolves the previously unexplained new plat reference in BK 6591. Active construction with privacy screening has been observed on these College St lots, consistent with development activity during Warden\'s ownership period. |||WHY FLAGGED: The amendment of property boundaries immediately prior to return transfers — after SECU loans were paid off and while construction activity was observed on the lots — raises questions about whether improvements were made to the property during Warden\'s ownership and whether those improvements were returned to the network along with the land for $0 consideration. The lot configurations under the new plat (Plat Book 255 Page 123) may differ materially from what Warden originally purchased under Plat Book 229 Page 73. |||QUESTIONS THAT ARISE: What does Plat Book 255 Page 123 show — how do the new lot configurations differ from the original? Were any improvements, structures, or infrastructure added to Lots 2, 3, or 4 during Warden\'s ownership period? Were building permits pulled for work on these parcels between 2023 and 2026? What was the fair market value of these lots at the time of the return transfers, accounting for any improvements? Who directed the preparation of the new survey and the Instrument of Combination? Was the resurvey connected to the observed construction activity?'
+},
+
+{
+  year: 2026, date: '04/10/2026', recorded: 'rec. 04/10/2026 11:48 AM',
+  prop: 'PROP-015L1', addr: 'E. College St. — Lot 1 Return',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'mgmt', flagged: true,
+  headline: 'Amanda Warden → The Management Group LLC — Lot 1 Returned for $0',
+  sub: 'BK 6582 PG 1191 · NWD · $0 · Blake Long notary · RECORDED BEFORE NOTARIZATION ⚠ · 10 months after $350K purchase',
+  price: '$0', priceClass: 'zero',
+  details: {
+    'Deed Ref': 'BK 6582 PG 1191', 'Instrument': 'NWD — Non-Warranty Deed',
+    'Deed Date': 'April 10, 2026', 'Recorded': 'April 10, 2026 11:48:30 AM',
+    'Notarized': 'April 30, 2026 — 20 DAYS AFTER RECORDING ⚠',
+    'Price': '$0 — No consideration', 'Excise Tax': '$0.00', 'Fee': '$26.00',
+    'Grantor': 'Amanda Warden, unmarried',
+    'Grantee': 'The Management Group LLC — PO Box 9568, Asheville NC 28815',
+    'Parcel': '0609-94-8312.00000 (Lot 1 — Plat Book 229, Page 73)',
+    'Prior Deed Cited': 'BK 6422 PG 1358 (July 2024, Management Group → Warden, $350,000)',
+    'Warden Paid': '$350,000 (July 2024) — returned for $0 ten months later',
+    'Attorney': 'Barnwell &amp; Long PLLC — PO Box 430, Skyland NC 28776',
+    'Notary': 'Blake Long — Commission exp. 06/18/2029',
+    'Notary County': 'Henderson',
+    'Atty = Notary': 'YES ⚠',
+    'Title Exam': 'NO TITLE WORK PERFORMED — stated twice, once in bold',
+    'Primary Res': 'Does not include (X checked)',
+    'Loan Status': 'Loans documented as paid off shortly before this transfer recorded ⚠',
+    'Part of Series': 'First of two $0 NWDs returning all 4 College St lots to Dimitris entities within 28 days'
+  },
+  flagNote: 'FLAG: Possible procedural defect — instrument recorded before acknowledged / nominal-consideration return transfer from charitable asset cycle|||SOURCE: Buncombe County deed record BK 6582 PG 1191, rec. 04/10/2026; BK 6422 PG 1358 (Warden acquisition, $350,000, July 2024)|||OBSERVED: Deed records show Lot 1 of the E. College St. subdivision transferred from Amanda Warden to The Management Group LLC for stated consideration of $0 via non-warranty deed. The instrument bears a recording timestamp of April 10, 2026 and a notarization date of April 30, 2026 — 20 days after recording. Under NC law, a deed must be duly acknowledged before a certifying officer before it may be recorded. The attorney and notary are the same individual (Blake Long, Barnwell and Long PLLC, Henderson County). No title examination was performed. This lot was acquired by Warden from The Management Group LLC for stated consideration of $350,000 in July 2024.|||WHY FLAGGED: Recording a deed prior to its notarization date raises questions about whether the acknowledgment requirement was met at the time of recording and whether the instrument was validly recorded. The return of a $350,000 acquisition for $0 within 10 months, as part of a 28-day series of return transfers, warrants review of whether additional consideration was provided.|||QUESTIONS THAT ARISE: Was this deed properly acknowledged before its April 10, 2026 recording date? What accounts for the 20-day gap between the recording date and the notarization date? Was any consideration provided to Warden in connection with this transfer beyond the stated $0 — including any loan payoffs, debt satisfaction, or cash payment? What triggered the return of this property at this time?'
+},
+{
+  year: 2026, date: '04/30/2026', recorded: 'rec. 05/08/2026 10:19 AM',
+  prop: 'PROP-016,PROP-017,PROP-018', addr: 'E. College St. — Lots 2, 3 &amp; 4',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'newday', flagged: true,
+  headline: 'Amanda Warden → New Day Holdings LLC — Lots 2, 3 &amp; 4 Returned for $0',
+  sub: 'BK 6591 PG 635 · NWD · $0 · Blake Long notary · Prior Deed Skips Warden\'s Chain · New Plat · No Parcel ID · $730K Paid, $0 Returned',
+  price: '$0', priceClass: 'zero',
+  details: {
+    'Deed Ref': 'BK 6591 PG 635', 'Instrument': 'NWD — Non-Warranty Deed',
+    'Deed Date': 'April 30, 2026', 'Recorded': 'May 8, 2026 10:19:59 AM',
+    'Price': '$0 — No consideration', 'Excise Tax': '$0.00', 'Fee': '$26.00',
+    'Grantor': 'Amanda Warden, unmarried',
+    'Grantee': 'New Day Holdings LLC — PO Box 9568, Asheville NC 28815 ⚠',
+    'Parcel Identifier': 'BLANK — not listed on deed cover ⚠',
+    'Lots Conveyed': 'Lots 2, 3 &amp; 4 — Plat Book 255, Page 123',
+    'New Plat Reference': 'Plat Book 255 Pg 123 — explained by Instrument of Combination BK 6575 PG 1428 (rec. 03/19/2026), which amended Lots 2/3/4 boundaries under a new survey 50 days before this deed. Original descriptions cited Plat Book 229 Pg 73. ⚠ New plat may reflect changed lot configurations or improvements made during Warden\'s ownership.',
+    'Prior Deed Cited': 'BK 6223 PG 1116 — the May 2022 church donation to Management Group ⚠ SKIPS WARDEN\'S OWN ACQUISITION DEEDS (BK 6392 for Lots 2&amp;3; BK 6293 for Lot 4)',
+    'Grantee Anomaly': 'Warden acquired Lots 2/3/4 FROM Management Group LLC — but returns them to NEW DAY HOLDINGS LLC, a separate entity ⚠',
+    'Warden Paid': '$250,000 (Jan 2023, Lot 4) + $480,000 (Mar 2024, Lots 2&amp;3) = $730,000 combined — returned for $0',
+    'Attorney': 'Barnwell &amp; Long PLLC — PO Box 430, Skyland NC 28776',
+    'Notary': 'Blake Long — Commission exp. 06/18/2029',
+    'Notary County': 'Henderson',
+    'Atty = Notary': 'YES ⚠',
+    'Title Exam': 'NO TITLE WORK PERFORMED — stated twice, once in bold',
+    'Primary Res': 'Does not include (X checked)',
+    'Loan Status': 'Loans documented as paid off shortly before this transfer recorded ⚠',
+    'Days After BK 6582': '28 days after Lot 1 returned to Management Group'
+  },
+  flagNote: 'FLAG: Multiple documentary anomalies / chain-of-title irregularities / nominal-consideration return transfer / possible undisclosed consideration|||SOURCE: Buncombe County deed record BK 6591 PG 635, rec. 05/08/2026; BK 6293 PG 1297 and BK 6392 PG 725 (Warden acquisition deeds); BK 6223 PG 1116 (prior deed cited in instrument)|||OBSERVED: Deed records show Lots 2, 3, and 4 of the E. College St. subdivision transferred from Amanda Warden to New Day Holdings LLC for stated consideration of $0 via non-warranty deed on April 30, 2026. The following anomalies appear on the instrument: (1) the parcel identifier field on the deed cover is blank; (2) the body cites BK 6223 PG 1116 — the 2022 transfer from Carolina Ministries to The Management Group LLC — as the prior deed, bypassing Warden\'s own acquisition instruments (BK 6392 PG 725 and BK 6293 PG 1297); (3) the deed references Plat Book 255, Page 123, a plat not previously cited in the instruments covering these lots (prior instruments cited Plat Book 229, Page 73); (4) the grantee is New Day Holdings LLC, whereas Warden acquired these lots from The Management Group LLC — a nominally separate entity. The attorney and notary are the same individual (Blake Long, Barnwell and Long PLLC). No title examination was performed. Warden paid combined stated consideration of $730,000 for these lots in 2023 and 2024.|||WHY FLAGGED: The combination of a missing parcel identifier, a prior deed reference that bypasses the grantor\'s own acquisition chain, a new plat not previously appearing in the record, and a grantee different from the original seller warrants review for completeness and accuracy of the recorded chain of title. The return of $730,000 in stated acquisition consideration for $0 warrants review of whether additional consideration was provided.|||QUESTIONS THAT ARISE: Is the chain of title for these lots complete and accurate as recorded? What is the relationship between New Day Holdings LLC and The Management Group LLC — are they under common ownership or control? When was Plat Book 255 Page 123 recorded and what does it show? Was any consideration provided to Warden beyond the stated $0? Were any loans or obligations discharged in connection with this return?'
+},
+{
+  year: 2026, date: '05/08/2026',
+  prop: 'PROP-015,PROP-015L1,PROP-016,PROP-017,PROP-018', addr: 'E. College St. — All 4 Lots',
+  type: 'deed', subtype: 'confirmed',
+  entity: 'mgmt', flagged: true,
+  headline: 'Transaction Cycle Complete — E. College St. Lots Return to Originating Entities',
+  sub: 'April 10 – May 8, 2026 · $1,080,000 paid in · $0 returned · All NWD · Blake Long notary · Barnwell &amp; Long · Preceded by resurvey (BK 6575)',
+  price: '', priceClass: '',
+  details: {
+    'Lot 1 to Management Group': 'BK 6582 PG 1191 · Apr 10, 2026 · Warden paid $350,000 (Jul 2024) · Returned $0 · Recorded before notarization',
+    'Lots 2 and 3 to New Day Holdings': 'BK 6591 PG 635 · May 8, 2026 · Warden paid $480,000 (Mar 2024) · Returned $0',
+    'Lot 4 to New Day Holdings': 'BK 6591 PG 635 · May 8, 2026 · Warden paid $250,000 (Jan 2023) · Returned $0',
+    'Combined stated consideration in': '$1,080,000 (Management Group to Warden, 2023-2024)',
+    'Combined stated consideration out': '$0 (all return instruments)',
+    'Preparatory instruments': 'BK 6575 PG 1428 (rec. 03/19/2026) — Instrument of Combination resurveying Lots 2/3/4 under new Plat Book 255 Page 123, executed 22 days before first return deed',
+    'Loan activity': 'SECU deeds of trust (BK 6456 PG 1627/1628/1629) satisfied 12/17/2024 — source of payoff funds not identified in public record',
+    'Grantee note': 'Lot 1 returned to The Management Group LLC; Lots 2/3/4 returned to New Day Holdings LLC — a nominally separate entity from the original seller',
+    'All instruments': 'Non-Warranty Deed · $0 stated consideration · No title examination · Blake Long notary · Barnwell and Long PLLC preparer'
+  },
+  flagNote: 'FLAG: Possible charitable asset proceeds flowing to private parties across structured transaction cycle — multiple instruments warrant coordinated review |||SOURCE: Buncombe County deed records BK 6223 PG 1116; BK 6293 PG 1297; BK 6392 PG 725; BK 6422 PG 1358; BK 6575 PG 1428; BK 6582 PG 1191; BK 6591 PG 635; SECU satisfaction instruments BK 6456 PG 1627/1628/1629 |||OBSERVED: The Buncombe County deed record reflects the following documented sequence. In May 2022, Carolina Ministries of the Church of God transferred a property assessed at $1,714,000 to The Management Group LLC for $0 (BK 6223 PG 1116). The Management Group LLC subdivided the property and sold four lots to Amanda Warden for combined stated consideration of $1,080,000 between January 2023 and July 2024. In March 2026, Warden executed an Instrument of Combination resurveying Lots 2, 3 and 4 under a new plat (BK 6575 PG 1428). Between April 10 and May 8, 2026, Warden transferred all four lots back to entities in the same transaction network for $0 — Lot 1 to The Management Group LLC (BK 6582 PG 1191), Lots 2/3/4 to New Day Holdings LLC (BK 6591 PG 635). All return instruments were Non-Warranty Deeds prepared by Barnwell and Long PLLC and notarized by Blake Long. BK 6582 was recorded 20 days before its notarization date. BK 6591 contains a missing parcel identifier and a prior deed reference that bypasses Warden\'s acquisition chain. SECU mortgages on related properties were satisfied in a coordinated batch filing on 12/17/2024; the source of payoff funds is not identified in the public record. |||WHY FLAGGED: The complete transaction cycle raises questions about whether charitable assets were transferred into private control without independent oversight, fair market pricing, or disclosure of related-party relationships. The return of $1,080,000 in stated acquisition consideration for $0, combined with the preparatory resurvey and observed construction activity on the lots during Warden\'s ownership, warrants review of whether improvements were returned to the originating entities along with the land. These concerns are potentially relevant to the NC Attorney General\'s Charitable Trust Section, the IRS regarding private benefit and inurement, the NC Department of Revenue regarding possible excise tax on undisclosed consideration, and any agency with jurisdiction over the source of funds used in these transactions. |||QUESTIONS THAT ARISE: Was the Carolina Ministries transfer reviewed by an independent board and reported to the NC Attorney General? Were the lot sales priced at independently determined fair market value? What was the source of the $1,080,000 used by Warden to acquire these lots? Were any improvements made to the lots during Warden\'s ownership, and if so were those improvements returned along with the land? Who funded the SECU loan payoffs recorded 12/17/2024? What consideration was provided to Warden in connection with the return transfers? What does Plat Book 255 Page 123 show relative to the original Plat Book 229 Page 73 descriptions?'
+},
+
+{
+  year: 2026, date: '05/18/2026',
+  prop: 'MULTI', addr: 'All Properties',
+  type: 'assess', subtype: 'current',
+  entity: 'other',
+  headline: 'Current Assessments — All Tracked Properties (05/18/2026)',
+  sub: '20 properties tracked. Ownership reflects 2026 transfers. Lot 1 assessment unconfirmed (~$119,500 est.). Total ~$12,417,800.',
+  price: '~$12,417,800', priceClass: 'high',
+  singleCol: true,
+  details: {
+    '⬛ NOTE ON TOTALS': 'Original dataset tracked 19 properties ($11,384,200). PROP-020 (12 Florida Ave, $914,100) was separately confirmed — adding to total. Ownership below reflects April–May 2026 return transfers. Lot 1 (parcel 0609-94-8312.00000) assessment unconfirmed, estimated ~$119,500 based on comparable lots. Updated portfolio total: ~$12,417,800.',
+    '─────────────────────────────────': '',
+    'New Day Holdings LLC — 8 properties': '$3,727,900 · 18 Dixon Dr ($611,600) · 19 FL Ave ($639,100) · 20 FL Ave ($742,800) · 22 Kitazuma ($462,300) · 12 FL Ave / The Center ($914,100) · Lot 2 / 10 Cottage View ($120,100) · Lot 3 / 99999 E College ($118,400) · Lot 4 / 101 E College ($119,500)',
+    'Fire Holdings LLC — 4 properties': '$2,261,400 · 13 FL Ave ($522,400) · 21 FL Ave ($560,300) · 28 Kitazuma ($544,100) · 35 FL Ave ($634,600) — all held under Amanda Warden\'s LLC',
+    'The Management Group LLC — 2 properties': '~$1,575,000 · 105 E College St main building ($1,455,500) · Lot 1 E. College St (~$119,500 est. — pull parcel 0609-94-8312.00000 to confirm)',
+    'Andrew &amp; Charity Chambers — 3 properties': '$1,467,900 · 11 FL Ave ($444,800) · 15 FL Ave ($605,600) · 23 FL Ave ($417,500)',
+    'Eugene H.P. &amp; Portia M. Wade — 1 property': '$1,408,300 · 27 Kitazuma Rd — 6,272 sq ft Creekside studio',
+    'Dunsmore LLC (Delaware) — 1 property': '$977,500 · 25 Dunsmore Ave — commercial vacant land, 4.12 ac, now developed (gravel lot, tent structure)',
+    'Daniel &amp; Michelle Norment — 1 property': '$544,300 · 30 Kitazuma Rd',
+    'Gene S. &amp; Barbara S. Carnell Rev. Trust — 1 property': '$455,500 · 3 Dixon Dr (ELD exemption — taxable value $227,750)',
+    'Amanda Warden — 0 properties': '$0 · All E. College St lots returned to Dimitris-affiliated entities April 10 – May 8, 2026 (BK 6582 PG 1191; BK 6591 PG 635)',
+    '─────────────────────────────────': '',
+    '⚠ ACTION ITEM': 'Pull Buncombe County assessment for parcel 0609-94-8312.00000 (Lot 1, E. College St.) to confirm assessed value and update portfolio total.'
+  }
+},
+]; // end EVENTS
+
+// ─── Build Timeline ──────────────────────────────────────────────────────────
+const timeline = document.getElementById('timeline');
+
+function getEntityLabel(e) {
+  const map = { newday:'New Day Holdings LLC', fire:'Fire Holdings LLC', mgmt:'Management Group LLC', warden:'Warden', dunsmore:'Dunsmore LLC', chambers:'Chambers', other:'Other', clean:'Clean/Unrelated' };
+  return map[e] || e;
+}
+
+function renderEvent(ev) {
+  const div = document.createElement('div');
+  div.className = 'event';
+  div.dataset.entity = ev.entity;
+  div.dataset.type = ev.type;
+  div.dataset.flagged = ev.flagged ? 'true' : 'false';
+  div.dataset.missing = ev.subtype === 'missing' ? 'true' : 'false';
+  div.dataset.prop = ev.prop || 'MULTI';
+
+  const dotClass = ev.flagged ? 'dot-flag' : ev.subtype === 'missing' ? 'dot-missing' : ev.type === 'assess' ? 'dot-assess' : ev.type === 'permit' ? 'dot-permit' : `dot-${ev.entity}`;
+
+  let cardClass = 'event-card';
+  if (ev.flagged) cardClass += ' flagged';
+  else if (ev.subtype === 'missing') cardClass += ' missing-deed';
+  else if (ev.type === 'assess') cardClass += ' assess-card';
+  else if (ev.type === 'permit') cardClass += ' permit-card';
+
+  const propDisplay = ev.prop && ev.prop.includes(',')
+    ? (ev.prop.includes('PROP-015') && ev.prop.includes('PROP-018') ? 'E. College St — All Lots' :
+       ev.prop.includes('PROP-016') && ev.prop.includes('PROP-018') ? 'E. College St — Lots 2/3/4' :
+       ev.prop.includes('PROP-016') && ev.prop.includes('PROP-017') ? 'E. College St — Lots 2 &amp; 3' :
+       ev.prop)
+    : ev.prop;
+  const propTag = ev.prop === 'MULTI' ? '' : `<span class="card-prop ent-${ev.entity}">${propDisplay} · ${ev.addr}</span>`;
+
+  let typeBadge = '';
+  if (ev.subtype === 'missing') typeBadge = '<span class="missing-badge">⚠ MISSING DEED</span>';
+  else if (ev.subtype === 'history') typeBadge = '<span class="history-badge">HISTORY</span>';
+  else if (ev.type === 'assess') typeBadge = '<span class="assessment-badge">ASSESSMENT</span>';
+  else if (ev.type === 'permit') typeBadge = '<span class="permit-badge">PERMIT / CO</span>';
+  else if (ev.flagged) typeBadge = '<span class="flag-badge">🚩 FLAGGED</span>';
+
+  let priceHtml = ev.price ? `<span class="card-price ${ev.priceClass}">${ev.price}</span>` : '';
+
+  const detailRows = Object.entries(ev.details || {}).map(([k,v]) => {
+    if (k.startsWith('─') || k.startsWith('⬛') || k.startsWith('⚠')) {
+      const isRule = k.startsWith('─');
+      const isNote = k.startsWith('⬛') || k.startsWith('⚠');
+      if (isRule) return `<div class="detail-row detail-rule"></div>`;
+      return `<div class="detail-row detail-full"><span class="detail-key" style="color:${k.startsWith('⚠') ? 'var(--missing)' : 'var(--text-dim)'};min-width:0;flex:0 0 auto;margin-right:8px">${k}</span><span class="detail-val">${v}</span></div>`;
+    }
+    return `<div class="detail-row"><span class="detail-key">${k}</span><span class="detail-val">${v}</span></div>`;
+  }).join('');
+  const gridClass = ev.singleCol ? 'detail-grid single-col' : 'detail-grid';
+
+  const flagNoteHtml = ev.flagNote ? (() => {
+    try {
+      const sections = ev.flagNote.split('|||');
+      if (sections.length <= 1) return `<div class="flag-note">${ev.flagNote}</div>`;
+      const rendered = sections.map(s => {
+        s = s.trim();
+        const colon = s.indexOf(':');
+        if (colon > 0 && colon < 35 && s.slice(0, colon).toUpperCase() === s.slice(0, colon)) {
+          const label = s.slice(0, colon).trim();
+          const content = s.slice(colon + 1).trim();
+          return `<div class="fn-row"><span class="fn-lbl">${label}</span><span class="fn-body">${content}</span></div>`;
+        }
+        return `<div class="fn-row fn-plain">${s}</div>`;
+      }).join('');
+      return `<div class="flag-note fn-structured">${rendered}</div>`;
+    } catch(e) {
+      return `<div class="flag-note">${ev.flagNote}</div>`;
+    }
+  })() : '';
+  const missingNoteHtml = (!ev.flagNote && ev.subtype === 'missing') ? `<div class="missing-note">This deed has not been pulled or confirmed. Details are inferred from assessment transfer history and references in subsequent confirmed deeds.</div>` : '';
+
+  // Reported use label — only for single-property events
+  const propList = (ev.prop || '').split(',').map(p => p.trim());
+  const primaryProp = propList[0];
+  const isMultiProp = propList.length > 1;
+  const knownAs = !isMultiProp ? (PROP_NAMES[primaryProp] || null) : null;
+  const isDimitris = knownAs && knownAs.includes('Dimitris');
+  const knownAsHtml = knownAs
+    ? `<div class="card-known-as${isDimitris ? ' ka-dimitris' : ''}"><span class="ka-label">Reported Use</span>${knownAs}</div>`
+    : '';
+
+  div.innerHTML = `
+    <div class="event-date">
+      ${ev.date}
+      ${ev.recorded ? `<div class="rec">${ev.recorded}</div>` : ''}
+    </div>
+    <div class="event-spine">
+      <div class="event-dot ${dotClass}"></div>
+      <div class="event-line"></div>
+    </div>
+    <div class="${cardClass}">
+      <div class="card-top">
+        ${propTag}
+        ${typeBadge}
+        ${ev.prop === 'MULTI' ? `<span class="card-prop ent-other" style="background:var(--bg3);color:var(--text-dim);border-color:var(--border2)">${ev.prop} · ${ev.addr}</span>` : ''}
+      </div>
+      <div class="inline-flex" style="margin-top:6px">
+        <div class="card-headline">${ev.headline}</div>
+        ${priceHtml}
+      </div>
+      <div class="card-sub">${ev.sub}</div>
+      ${knownAsHtml}
+        <div class="${gridClass}">${detailRows}</div>
+        ${flagNoteHtml}${missingNoteHtml}
+      </div>
+    </div>`;
+
+  div.querySelector('.event-card').addEventListener('click', function() {
+    this.querySelector('.card-details').classList.toggle('open');
+  });
+
+  return div;
+}
+
+// Group events by year
+const byYear = {};
+EVENTS.forEach(ev => {
+  if (!byYear[ev.year]) byYear[ev.year] = [];
+  byYear[ev.year].push(ev);
+});
+
+Object.keys(byYear).sort((a,b) => +a - +b).forEach(year => {
+  const group = document.createElement('div');
+  group.className = 'year-group';
+  group.dataset.year = year;
+
+  const evs = byYear[year];
+  const yh = document.createElement('div');
+  yh.className = 'year-header';
+  yh.innerHTML = `<div class="year-label">${year}</div><div class="year-line"></div><div class="year-count">${evs.length} event${evs.length>1?'s':''}</div>`;
+  group.appendChild(yh);
+
+  evs.forEach(ev => group.appendChild(renderEvent(ev)));
+  timeline.appendChild(group);
+});
+
+// Counts
+document.getElementById('total-count').textContent = EVENTS.length;
+document.getElementById('flag-count').textContent = EVENTS.filter(e => e.flagged).length;
+document.getElementById('missing-count').textContent = EVENTS.filter(e => e.subtype === 'missing').length;
+
+// ─── Filtering ───────────────────────────────────────────────────────────────
+let activeEntity = 'all';
+let activeType = 'all';
+let activeProp = 'all';
+let flagOnly = false;
+
+function applyFilters() {
+  document.querySelectorAll('.event').forEach(el => {
+    const ent = el.dataset.entity;
+    const typ = el.dataset.type;
+    const prop = el.dataset.prop;
+    const flagged = el.dataset.flagged === 'true';
+
+    let show = true;
+    if (activeEntity !== 'all') {
+      if (activeEntity === 'other') {
+        show = show && (ent === 'other' || ent === 'clean');
+      } else {
+        show = show && ent === activeEntity;
+      }
+    }
+    if (activeType !== 'all') show = show && typ === activeType;
+    if (activeProp !== 'all') {
+      const COLLEGE_PROPS = ['PROP-015','PROP-015L1','PROP-016','PROP-017','PROP-018'];
+      const propList = prop.split(',').map(p => p.trim());
+      if (activeProp === 'MULTI') {
+        show = show && prop === 'MULTI';
+      } else if (activeProp === 'COLLEGE') {
+        show = show && propList.some(p => COLLEGE_PROPS.includes(p));
+      } else {
+        show = show && propList.includes(activeProp);
+      }
+    }
+    if (flagOnly) show = show && flagged;
+
+    el.classList.toggle('hidden', !show);
+  });
+
+  // Hide empty year groups
+  document.querySelectorAll('.year-group').forEach(g => {
+    const visible = g.querySelectorAll('.event:not(.hidden)').length;
+    g.style.display = visible === 0 ? 'none' : '';
+  });
+}
+
+document.querySelectorAll('.filter-btn[data-filter="entity"]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn[data-filter="entity"]').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    activeEntity = this.dataset.val;
+    applyFilters();
+  });
+});
+
+document.querySelectorAll('.filter-btn[data-filter="type"]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn[data-filter="type"]').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    activeType = this.dataset.val;
+    applyFilters();
+  });
+});
+
+document.getElementById('prop-filter').addEventListener('change', function() {
+  activeProp = this.value;
+  this.style.color = activeProp === 'all' ? 'var(--text-dim)' : 'var(--text-bright)';
+  applyFilters();
+});
+
+document.getElementById('flag-toggle').addEventListener('click', function() {
+  flagOnly = !flagOnly;
+  this.classList.toggle('flag-active', flagOnly);
+  this.classList.toggle('active', flagOnly);
+  applyFilters();
+});
+
+// Auto-expand flagged cards on load
+document.querySelectorAll('.event-card.flagged').forEach(card => {
+  card.querySelector('.card-details').classList.add('open');
+});
+</script>
+</body>
+</html>
